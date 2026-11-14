@@ -1,15 +1,19 @@
 # Active Session Tracker
 
 ## Session Goal
-Promote Dr. Susan Johnson (`https://drsusanjohnson.co.za`) to Apex Digital's Flagship Build, strictly ensuring that mobile viewports only display the mobile snapshot in an authentic phone frame without desktop browser chrome, while removing the offline LaserGen build completely from production.
+Integrate 2 newly completed live projects (`newyoumedical.co.za` and `humanaidsa.co.za`) into the Apex Digital platform while strictly preserving Dr. Susan Johnson as the flagship spotlight build. Position New You Medical directly below Dr. Susan Johnson, followed by Human Aid SA.
 
 ## What Was Accomplished
-1. **Strict Mobile-Only Snapshot Enforcement**:
-   - Updated `<picture>` media queries in [`index.html`](file:///e:/MONEY/Apex%20Digital/work/Apex%20work/website/index.html) to `media="(max-width: 768px)"` so all mobile and tablet viewports strictly load and render only the mobile snapshot (`preview_drsusan_mobile.webp` / `dr susan mobile snapshot.png`).
-   - Hidden the desktop browser header bar (`.flagship-browser-header { display: none !important; }`) on mobile screens, completely eliminating desktop browser artifacts from the mobile view.
-   - Refactored `.flagship-preview-showcase` and `.flagship-preview-viewport` on mobile into an authentic phone device frame with exact `590 / 901` aspect ratio and sleek curved corners.
-2. **Flagship Elevation**:
-   - Elevated **Dr. Susan Johnson** (`drsusanjohnson.co.za`) as the Flagship Deployment.
-   - Preserved spring-lerp hover preview physics on desktop.
-3. **Total Inactive LaserGen Purge**:
-   - Removed from `index.html` schema, `chatbot-rag.js`, `functions/api/chat.js`, `worker.js`, `llms.txt`, and `styles.css`.
+1. **Portfolio Expansion with Exact Hierarchy**:
+   - Preserved **Dr. Susan Johnson** (`drsusanjohnson.co.za`) as the sole Flagship Spotlight Build with its responsive phone/desktop browser mockup showcase.
+   - Positioned **New You Medical Aesthetics** (`newyoumedical.co.za`) directly below Dr. Susan Johnson as Item 01 in the interactive master works list (`.works-list-container`).
+   - Positioned **Human Aid SA** (`humanaidsa.co.za`) directly below New You Medical as Item 02.
+   - Renumbered remaining studio builds sequentially (03 Compass Logistics through 08 Jobe Gas).
+2. **Asset Conversion & Optimization**:
+   - Processed uploaded screenshots into ultra-optimized WebP hover preview assets:
+     - `assets/images/NYM screenshot.png` -> `assets/images/preview_newyoumedical.webp` (67 KiB)
+     - `assets/images/human Aid SA snapshot.png` -> `assets/images/preview_humanaidsa.webp` (70 KiB)
+   - Linked both via `data-preview` for desktop spring-lerp floating previews.
+3. **Structured Data & AI Visibility Updates**:
+   - Updated Schema.org `ItemList` (`#portfolio-list`) in `index.html` with full entity metadata and descriptions for both deployments.
+   - Synchronized knowledge bases in `chatbot-rag.js`, `functions/api/chat.js`, `worker.js`, `llms.txt`, and `context/business_intel.md`.

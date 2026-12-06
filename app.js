@@ -15,7 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavbarScroll();
   initMobileMenu();
   initScrollAnimations();
-  initChatbotWidget();
   initCalculator();
   initWorkPreviews();
   initEcosystemCanvas();
@@ -31,54 +30,16 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   GLOBAL CHATBOT TOGGLE CONTROLLER
-   ========================================================================== */
-window.toggleChatbotWindow = function(forceOpen) {
-  const windowEl = document.getElementById('chatbot-window');
-  const containerEl = document.getElementById('apex-chatbot-container');
-  const backdropEl = document.getElementById('chatbot-backdrop');
-  const inputEl = document.getElementById('chat-input');
-  if (!windowEl) return;
-
-  const shouldOpen = (typeof forceOpen === 'boolean') 
-    ? forceOpen 
-    : windowEl.classList.contains('hidden');
-
-  if (shouldOpen) {
-    windowEl.classList.remove('hidden');
-    if (backdropEl) backdropEl.classList.remove('hidden');
-    if (containerEl) containerEl.classList.add('chat-open');
-    if (window.innerWidth <= 768) {
-      document.body.classList.add('chat-modal-open');
-    }
-    // Auto-focus on desktop, but avoid triggering premature virtual keyboard zoom on touch devices
-    if (inputEl && window.innerWidth > 768) {
-      setTimeout(() => inputEl.focus(), 100);
-    }
-  } else {
-    windowEl.classList.add('hidden');
-    if (backdropEl) backdropEl.classList.add('hidden');
-    if (containerEl) containerEl.classList.remove('chat-open');
-    document.body.classList.remove('chat-modal-open');
-  }
-};
-
-/* ==========================================================================
    1. CINEMATIC PRE-LOADER BOOT SEQUENCE & KINETIC HERO REVEAL
    ========================================================================== */
 function initPreloader() {
   const loader = document.getElementById('cinematic-loader');
-  const chatbot = document.getElementById('apex-chatbot-container');
-  if (!loader) {
-    if (chatbot) chatbot.classList.add('visible');
-    return;
-  }
+  if (!loader) return;
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const delay = prefersReduced ? 0 : 180;
 
   setTimeout(() => {
     loader.classList.add('loaded');
-    if (chatbot) chatbot.classList.add('visible');
   }, delay);
 }
 
@@ -189,16 +150,12 @@ function setTheme(theme) {
   const footerLogo = document.getElementById('footer-logo-img');
   const favicon = document.getElementById('favicon');
   const themeIcon = document.getElementById('theme-icon');
-  const triggerLogo = document.querySelector('.trigger-logo-img');
-  const headerLogo = document.querySelector('.header-logo-img');
   const centerBadgeLogo = document.querySelector('.center-badge-logo');
 
   if (theme === 'light') {
     if (navLogo) navLogo.src = 'assets/images/logo-light-no-text.webp';
     if (footerLogo) footerLogo.src = 'assets/images/logo-light-no-text.webp';
     if (favicon) favicon.href = 'assets/images/logo-icon-black.webp';
-    if (triggerLogo) triggerLogo.src = 'assets/images/logo-icon-black.webp';
-    if (headerLogo) headerLogo.src = 'assets/images/logo-icon-black.webp';
     if (centerBadgeLogo) centerBadgeLogo.src = 'assets/images/logo-light-no-text.webp';
     if (themeIcon) {
       themeIcon.innerHTML = `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`;
@@ -207,8 +164,6 @@ function setTheme(theme) {
     if (navLogo) navLogo.src = 'assets/images/logo-dark-no-text.webp';
     if (footerLogo) footerLogo.src = 'assets/images/logo-dark-no-text.webp';
     if (favicon) favicon.href = 'assets/images/logo-icon-gold.webp';
-    if (triggerLogo) triggerLogo.src = 'assets/images/logo-icon-gold.webp';
-    if (headerLogo) headerLogo.src = 'assets/images/logo-icon-gold.webp';
     if (centerBadgeLogo) centerBadgeLogo.src = 'assets/images/logo-dark-no-text.webp';
     if (themeIcon) {
       themeIcon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
@@ -1197,419 +1152,6 @@ function initIntersectionObserver() {
     observer.observe(card);
   });
 }
-
-/* ==========================================================================
-   12. APEX RESULTS-FOCUSED RAG CHATBOT UI CONTROLLER
-   ========================================================================== */
-function initChatbotWidget() {
-  const trigger = document.getElementById('chatbot-trigger');
-  const windowEl = document.getElementById('chatbot-window');
-  const closeBtn = document.getElementById('chatbot-close');
-  const messagesEl = document.getElementById('chat-messages');
-  const promptsEl = document.getElementById('chat-quick-prompts');
-  const formEl = document.getElementById('chat-form');
-  const inputEl = document.getElementById('chat-input');
-
-  if (!trigger || !windowEl) return;
-
-  // Toggle Chat Visibility
-  trigger.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.toggleChatbotWindow();
-  });
-
-  if (closeBtn) {
-    closeBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      window.toggleChatbotWindow(false);
-    });
-  }
-
-  const backdrop = document.getElementById('chatbot-backdrop');
-  if (backdrop) {
-    backdrop.addEventListener('click', (e) => {
-      e.preventDefault();
-      window.toggleChatbotWindow(false);
-    });
-  }
-
-  const handleWrap = document.getElementById('chat-sheet-handle-wrap');
-  if (handleWrap) {
-    handleWrap.addEventListener('click', (e) => {
-      e.preventDefault();
-      window.toggleChatbotWindow(false);
-    });
-  }
-
-  // Global Escape key dismiss
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && windowEl && !windowEl.classList.contains('hidden')) {
-      window.toggleChatbotWindow(false);
-    }
-  });
-
-  let llmEngineInstance = null;
-  function getLLMEngine() {
-    if (!llmEngineInstance) {
-      if (window.ApexLLMEngine) {
-        llmEngineInstance = new window.ApexLLMEngine(window.APEX_KB_CORPUS);
-      } else if (window.ApexRAGEngine) {
-        llmEngineInstance = new window.ApexRAGEngine(window.APEX_KB_CORPUS);
-      }
-    }
-    return llmEngineInstance;
-  }
-
-  // Populate Quick Prompts with SVG Vectors (NO EMOJIS)
-  if (promptsEl && window.APEX_QUICK_PROMPTS) {
-    promptsEl.innerHTML = window.APEX_QUICK_PROMPTS.map(p => `
-      <button class="prompt-chip" data-query="${p.query}">
-        ${p.iconSvg || ''}
-        <span>${p.label}</span>
-      </button>
-    `).join('');
-
-    promptsEl.querySelectorAll('.prompt-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        const queryText = chip.getAttribute('data-query');
-        submitUserQuery(queryText);
-      });
-    });
-
-    // Enable Mouse Wheel Horizontal Scrolling
-    promptsEl.addEventListener('wheel', (e) => {
-      if (e.deltaY !== 0) {
-        e.preventDefault();
-        promptsEl.scrollLeft += e.deltaY;
-      }
-    }, { passive: false });
-
-    // Enable Click & Drag Physics for Mouse Users
-    let isDown = false;
-    let startX;
-    let scrollLeftPos;
-
-    promptsEl.addEventListener('mousedown', (e) => {
-      isDown = true;
-      startX = e.pageX - promptsEl.offsetLeft;
-      scrollLeftPos = promptsEl.scrollLeft;
-      promptsEl.style.cursor = 'grabbing';
-    });
-
-    promptsEl.addEventListener('mouseleave', () => {
-      isDown = false;
-      promptsEl.style.cursor = 'default';
-    });
-
-    promptsEl.addEventListener('mouseup', () => {
-      isDown = false;
-      promptsEl.style.cursor = 'default';
-    });
-
-    promptsEl.addEventListener('mousemove', (e) => {
-      if (!isDown) return;
-      e.preventDefault();
-      const x = e.pageX - promptsEl.offsetLeft;
-      const walk = (x - startX) * 2;
-      promptsEl.scrollLeft = scrollLeftPos - walk;
-    });
-  }
-
-  // Submit Handler
-  if (formEl) {
-    formEl.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = inputEl ? inputEl.value.trim() : '';
-      if (!val) return;
-      submitUserQuery(val);
-      if (inputEl) inputEl.value = '';
-    });
-  }
-
-  async function submitUserQuery(userText) {
-    // Append User Message
-    appendMessage(userText, 'user');
-
-    // Show Typing Indicator
-    showTypingIndicator();
-
-    try {
-      const engine = getLLMEngine();
-      let answer;
-      if (engine) {
-        answer = await engine.query(userText);
-      } else {
-        answer = {
-          title: "Apex Digital Web Architecture & Growth",
-          text: "Welcome to Apex Digital SA! How can we assist with your web build or software project today?",
-          cta: { text: "Claim Free Demo Website", action: "openModal" }
-        };
-      }
-      removeTypingIndicator();
-      appendBotMessage(answer);
-    } catch (error) {
-      console.error("Chat error:", error);
-      removeTypingIndicator();
-      appendBotMessage({
-        title: "Connection Error",
-        text: "Apologies, our AI solutions architect is briefly offline. Please try again or click below to contact us directly.",
-        cta: { text: "Contact Apex Team", action: "openModal" }
-      });
-    }
-  }
-
-  function appendMessage(text, sender) {
-    const msgDiv = document.createElement('div');
-    msgDiv.className = `message ${sender}-message`;
-    msgDiv.innerHTML = `<div class="message-content"><p>${escapeHtml(text)}</p></div>`;
-    messagesEl.appendChild(msgDiv);
-    scrollToBottom();
-  }
-
-  let activeTypingTimer = null;
-  let activeTypingFinalizer = null;
-
-  function finishCurrentTyping() {
-    if (activeTypingTimer) {
-      clearInterval(activeTypingTimer);
-      activeTypingTimer = null;
-    }
-    if (typeof activeTypingFinalizer === 'function') {
-      activeTypingFinalizer();
-      activeTypingFinalizer = null;
-    }
-  }
-
-  function appendBotMessage(answer) {
-    // Finalize any active stream immediately
-    finishCurrentTyping();
-
-    const msgDiv = document.createElement('div');
-    msgDiv.className = 'message bot-message';
-
-    const contentDiv = document.createElement('div');
-    contentDiv.className = 'message-content';
-
-    if (answer.title) {
-      const titleP = document.createElement('p');
-      titleP.className = 'msg-title';
-      titleP.textContent = answer.title;
-      contentDiv.appendChild(titleP);
-    }
-
-    const textContainer = document.createElement('div');
-    textContainer.className = 'bot-text-stream';
-    contentDiv.appendChild(textContainer);
-
-    const fullText = (answer.text || '').trim();
-    if (fullText) {
-      textContainer.innerHTML = formatMarkdown(fullText);
-    }
-
-    if (answer.cta) {
-      const ctaBtn = document.createElement('button');
-      ctaBtn.className = 'chat-cta-btn fade-in';
-      ctaBtn.onclick = () => handleChatCTA(answer.cta.action);
-      ctaBtn.innerHTML = `
-        ${escapeHtml(answer.cta.text)}
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      `;
-      contentDiv.appendChild(ctaBtn);
-    }
-
-    msgDiv.appendChild(contentDiv);
-    messagesEl.appendChild(msgDiv);
-
-    // Anchor viewport to the top of Vector's response so the client never has to scroll up
-    scrollToMessageTop(msgDiv);
-  }
-
-  function showTypingIndicator() {
-    removeTypingIndicator();
-    const typingDiv = document.createElement('div');
-    typingDiv.id = 'chat-typing';
-    typingDiv.className = 'message bot-message';
-    typingDiv.innerHTML = `
-      <div class="typing-indicator">
-        <span class="typing-dot"></span>
-        <span class="typing-dot"></span>
-        <span class="typing-dot"></span>
-      </div>
-    `;
-    messagesEl.appendChild(typingDiv);
-    scrollToBottom();
-  }
-
-  function removeTypingIndicator() {
-    const existing = document.getElementById('chat-typing');
-    if (existing) existing.remove();
-  }
-
-  function scrollToBottom() {
-    messagesEl.scrollTop = messagesEl.scrollHeight;
-  }
-
-  function scrollToMessageTop(msgEl) {
-    if (!msgEl || !messagesEl) return;
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        const msgRect = msgEl.getBoundingClientRect();
-        const containerRect = messagesEl.getBoundingClientRect();
-        const relativeTop = msgRect.top - containerRect.top + messagesEl.scrollTop - 12;
-        messagesEl.scrollTo({
-          top: Math.max(0, relativeTop),
-          behavior: 'smooth'
-        });
-      });
-    });
-  }
-
-  function escapeHtml(str) {
-    return str.replace(/[&<>"']/g, function(m) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
-    });
-  }
-
-  function formatMarkdown(txt) {
-    if (!txt) return '';
-    let html = escapeHtml(txt);
-
-    // Markdown Links [Text](URL)
-    html = html.replace(/\[(.*?)\]\((https?:\/\/.*?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="chat-link">$1</a>');
-
-    // Subheadings ### Header and ## Header
-    html = html.replace(/^### (.*$)/gim, '<h4>$1</h4>');
-    html = html.replace(/^## (.*$)/gim, '<h3>$1</h3>');
-
-    // Bold text **word**
-    html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    
-    // Clean up any remaining orphaned double asterisks
-    html = html.replace(/\*\*/g, '');
-
-    const lines = html.split('\n');
-    let inList = false;
-    let listType = null;
-    let result = [];
-
-    for (let i = 0; i < lines.length; i++) {
-      let line = lines[i];
-      let trimmed = line.trim();
-
-      if (!trimmed) {
-        // Lookahead to see if next non-empty line is a list item of the same list
-        let nextNonEmpty = null;
-        for (let j = i + 1; j < lines.length; j++) {
-          if (lines[j].trim()) {
-            nextNonEmpty = lines[j].trim();
-            break;
-          }
-        }
-        
-        if (inList && nextNonEmpty) {
-          const isNextUl = /^[-*•]\s/.test(nextNonEmpty);
-          const isNextOl = /^\d+[\.\)]\s/.test(nextNonEmpty);
-          if ((listType === 'ul' && isNextUl) || (listType === 'ol' && isNextOl)) {
-            // Keep list open, skip empty line
-            continue;
-          }
-        }
-
-        if (inList) {
-          result.push(listType === 'ul' ? '</ul>' : '</ol>');
-          inList = false;
-          listType = null;
-        }
-        continue;
-      }
-
-      // Check for headings
-      if (trimmed.startsWith('<h3>') || trimmed.startsWith('<h4>')) {
-        if (inList) {
-          result.push(listType === 'ul' ? '</ul>' : '</ol>');
-          inList = false;
-          listType = null;
-        }
-        result.push(trimmed);
-        continue;
-      }
-
-      const isUl = /^[-*•]\s/.test(trimmed);
-      const isOl = /^\d+[\.\)]\s/.test(trimmed);
-
-      if (isUl || isOl) {
-        const currentType = isUl ? 'ul' : 'ol';
-        if (!inList || listType !== currentType) {
-          if (inList) {
-            result.push(listType === 'ul' ? '</ul>' : '</ol>');
-          }
-          result.push(currentType === 'ul' ? '<ul>' : '<ol>');
-          inList = true;
-          listType = currentType;
-        }
-
-        let content = isUl 
-          ? trimmed.replace(/^[-*•]\s/, '').trim() 
-          : trimmed.replace(/^\d+[\.\)]\s/, '').trim();
-
-        result.push(`<li>${content}</li>`);
-      } else {
-        if (inList) {
-          // If sub-description under existing list item, append inside previous <li>
-          if (result.length > 0 && result[result.length - 1].endsWith('</li>')) {
-            let lastLi = result.pop();
-            lastLi = lastLi.substring(0, lastLi.length - 5);
-            lastLi += `<div class="chat-subtext">${trimmed}</div></li>`;
-            result.push(lastLi);
-            continue;
-          } else {
-            result.push(listType === 'ul' ? '</ul>' : '</ol>');
-            inList = false;
-            listType = null;
-          }
-        }
-
-        result.push(`<p>${trimmed}</p>`);
-      }
-    }
-
-    if (inList) {
-      result.push(listType === 'ul' ? '</ul>' : '</ol>');
-    }
-
-    return result.join('');
-  }
-}
-
-// Global Chat CTA Trigger Handler
-window.handleChatCTA = function(action) {
-  if (!action) return;
-
-  if (action === 'openModal') {
-    if (typeof openModal === 'function') openModal();
-  } else if (action === 'openWhatsApp') {
-    window.open('https://wa.me/27695224226', '_blank', 'noopener,noreferrer');
-  } else if (action.startsWith('openUrl:')) {
-    const targetUrl = action.replace('openUrl:', '');
-    window.location.href = targetUrl;
-  } else if (action.startsWith('scrollSection:')) {
-    const targetId = action.replace('scrollSection:', '');
-    const el = document.getElementById(targetId);
-    if (el) {
-      const chatbotWin = document.getElementById('chatbot-window');
-      if (chatbotWin && window.innerWidth <= 768) {
-        chatbotWin.classList.add('hidden');
-      }
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  } else if (action === 'scrollSimulator') {
-    const el = document.getElementById('simulator');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  } else {
-    const el = document.getElementById(action);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-};
 
 /* ==========================================================================
    13. PORTFOLIO FLOATING MEDIA HOVER PREVIEWS (SPRING LERP PHYSICS)

@@ -1,5 +1,9 @@
 # Active Session Tracker
 
+## Latest change (2026-12-06)
+- Vector AI chatbot removed (chatbot-rag.js, worker.js, functions/api/chat.js, its CSS and JS, the Gemini CSP host).
+- Typebot Speed-to-Lead bubble live: bot `apex-speed-to-lead` on typebot.co, gold AD launcher with a text label, closes on outside click or Escape. Bot content is managed from the Growth Engine boilerplate repo (`templates/typebot`, `context/clients/apex-test`).
+
 ## Session Goal
 Integrate 2 newly completed live projects (`newyoumedical.co.za` and `humanaidsa.co.za`) into the Apex Digital platform while strictly preserving Dr. Susan Johnson as the flagship spotlight build. Position New You Medical directly below Dr. Susan Johnson, followed by Human Aid SA.
 
@@ -16,4 +20,4 @@ Integrate 2 newly completed live projects (`newyoumedical.co.za` and `humanaidsa
    - Linked both via `data-preview` for desktop spring-lerp floating previews.
 3. **Structured Data & AI Visibility Updates**:
    - Updated Schema.org `ItemList` (`#portfolio-list`) in `index.html` with full entity metadata and descriptions for both deployments.
-   - Synchronized knowledge bases in `chatbot-rag.js`, `functions/api/chat.js`, `worker.js`, `llms.txt`, and `context/business_intel.md`.
+   - Synchronized `llms.txt` and `context/business_intel.md`.

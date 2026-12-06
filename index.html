@@ -52,7 +52,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
 
-  <link rel="stylesheet" href="styles.css?v=4.4">
+  <link rel="stylesheet" href="styles.css?v=4.7">
 
   <!-- Complete Unified Schema.org & GEO Entity Graph -->
   <script type="application/ld+json">
@@ -1889,7 +1889,7 @@
           </ul>
 
           <h4>3. Data Security &amp; Third-Party Transfers</h4>
-          <p>All data submitted through our platforms is encrypted in transit using SSL/TLS encryption. Apex Digital SA does <strong>not</strong> sell, rent, or monetize client or prospect data. Data is shared strictly with infrastructure providers essential to service delivery (e.g., encrypted form dispatch handlers and cloud hosting nodes).</p>
+          <p>All data submitted through our platforms is encrypted in transit using SSL/TLS encryption. Apex Digital SA does <strong>not</strong> sell, rent, or monetize client or prospect data. Data is shared strictly with infrastructure providers essential to service delivery (e.g., encrypted form dispatch handlers and cloud hosting nodes). The chat window on this site runs on Typebot, an externally hosted chat provider: the answers you give in it are processed by Typebot and passed to our team so we can call you back.</p>
 
           <h4>4. Your Rights as a Data Subject</h4>
           <p>Under Sections 23 &amp; 24 of POPIA, you have the right to:</p>
@@ -1927,7 +1927,7 @@
           <h4>1. Essential Functional Storage</h4>
           <p>Our platform uses standard client-side browser storage (<code>localStorage</code> &amp; <code>sessionStorage</code>) strictly for functional operation:</p>
           <ul>
-            <li><strong>Chatbot State</strong>: Remembers your active chat session and conversation history during your visit.</li>
+            <li><strong>Chat Progress</strong>: Keeps your place in the chat questions during your visit.</li>
             <li><strong>Theme Preference</strong>: Stores your preferred visual mode (dark/light theme).</li>
             <li><strong>Security Tokens</strong>: Anti-spam form tokens to prevent automated bot submissions.</li>
           </ul>
@@ -1958,84 +1958,67 @@
     </div>
   </div>
 
-  <!-- APEX RAG CHATBOT WIDGET -->
-  <div id="chatbot-backdrop" class="chatbot-backdrop hidden" aria-hidden="true"></div>
-  <div id="apex-chatbot-container">
-    <!-- Floating Trigger Button (Gold Apex Logo) -->
-    <button type="button" id="chatbot-trigger" aria-label="Open Apex Results Assistant">
-      <div class="trigger-icon">
-        <img src="assets/images/logo-icon-gold.webp" alt="Apex Logo" class="trigger-logo-img" width="24" height="24" loading="lazy">
-      </div>
-      <span class="trigger-label">Vector AI</span>
-      <span class="trigger-badge">100% Results</span>
-    </button>
+  <!-- Typebot Speed-to-Lead bubble: no prices, POPIA notice inside the flow, leads go to Leads_Inbound -->
+  <button type="button" id="chat-launcher-label" class="chat-launcher-label" hidden aria-label="Chat with Apex Digital: get a callback about your project">
+    <span class="chat-launcher-label-long">Chat with us about your project</span>
+    <span class="chat-launcher-label-short">Chat with us</span>
+  </button>
+  <script type="module">
+    import Typebot from "https://cdn.jsdelivr.net/npm/@typebot.io/js@0.10.11/dist/web.js";
+    // Show the bubble only after the intro loader finishes, as the previous chat button did.
+    const loader = document.getElementById("cinematic-loader");
+    const loaderDone = () => !loader || loader.classList.contains("loaded");
+    await new Promise((resolve) => {
+      if (loaderDone()) return resolve();
+      const observer = new MutationObserver(() => loaderDone() && (observer.disconnect(), resolve()));
+      observer.observe(loader, { attributes: true, attributeFilter: ["class"] });
+      setTimeout(resolve, 6000);
+    });
 
-    <!-- Chat Window Container -->
-    <div id="chatbot-window" class="chatbot-window hidden" role="dialog" aria-modal="true" aria-label="Vector AI Assistant">
-      <!-- Mobile Drawer Grab Handle -->
-      <div class="chat-sheet-handle-wrap" id="chat-sheet-handle-wrap" title="Drag down or tap to close">
-        <div class="chat-sheet-handle"></div>
-      </div>
+    const label = document.getElementById("chat-launcher-label");
+    let chatOpen = false;
+    const setOpen = (open) => {
+      chatOpen = open;
+      document.body.classList.toggle("chat-open", open);
+    };
 
-      <!-- Chat Header -->
-      <div class="chat-header">
-        <div class="chat-header-info">
-          <div class="avatar-status">
-            <div class="avatar-ring">
-              <img src="assets/images/logo-icon-gold.webp" alt="Apex Logo" class="header-logo-img" width="24" height="24" loading="lazy">
-            </div>
-            <span class="status-indicator"></span>
-          </div>
-          <div>
-            <h3 class="chat-title">VECTOR // APEX AI ADVISOR</h3>
-            <p class="chat-subtitle">Online 24/7 • Intelligent Web & Systems Architect</p>
-          </div>
-        </div>
-        <button type="button" id="chatbot-close" aria-label="Close Chat Window">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
+    Typebot.initBubble({
+      typebot: "apex-speed-to-lead",
+      apiHost: "https://typebot.co",
+      theme: {
+        button: { backgroundColor: "#DFC38A", customIconSrc: new URL("/assets/images/chat-launcher-ad.png", location.origin).href, size: "medium" },
+        chatWindow: { backgroundColor: "#FFFFFF" },
+      },
+      onOpen: () => setOpen(true),
+      onClose: () => setOpen(false),
+    });
 
-      <!-- Chat Messages Container -->
-      <div id="chat-messages" class="chat-messages">
-        <div class="message bot-message">
-          <div class="message-content">
-            <p class="msg-title">Vector // Apex AI Advisor</p>
-            <p>I'm <strong>Vector</strong>, your systems architect at Apex Digital SA. Ask me anything about our custom builds, pricing packages, or project timelines.</p>
-            <p><strong>How can I help you today?</strong></p>
-          </div>
-        </div>
-      </div>
+    label.hidden = false;
+    label.addEventListener("click", () => Typebot.open());
+    // On small screens the label shows briefly, then collapses to the icon so it never covers content.
+    if (window.matchMedia("(max-width: 640px)").matches) {
+      setTimeout(() => label.classList.add("is-collapsed"), 6000);
+    }
 
-      <!-- Suggested Quick Prompt Chips -->
-      <div id="chat-quick-prompts" class="chat-quick-prompts"></div>
-
-      <!-- Chat Input Bar -->
-      <div class="chat-input-area">
-        <form id="chat-form">
-          <input type="text" id="chat-input" placeholder="Ask about packages, prices, or results..." autocomplete="off"
-            required>
-          <button type="submit" id="chat-send" aria-label="Send Message">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <line x1="22" y1="2" x2="11" y2="13"></line>
-              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-            </svg>
-          </button>
-        </form>
-      </div>
-    </div>
-  </div>
+    // Close the chat on a tap outside it or on Escape. The listener only observes: page clicks still work.
+    const bubble = document.querySelector("typebot-bubble");
+    document.addEventListener("pointerdown", (event) => {
+      if (!chatOpen) return;
+      const path = event.composedPath();
+      if (path.includes(bubble) || path.includes(label)) return;
+      Typebot.close();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (chatOpen && event.key === "Escape") Typebot.close();
+    });
+  </script>
 
   <!-- Floating Portfolio Hover Preview Card -->
   <div id="portfolio-hover-preview" class="portfolio-hover-preview" aria-hidden="true">
     <img id="hover-preview-img" src="" alt="Client Build Preview" width="340" height="191">
   </div>
 
-  <script src="chatbot-rag.js?v=4.4" defer="true"></script>
-  <script src="app.js?v=4.4" defer="true"></script>
+  <script src="app.js?v=4.5" defer="true"></script>
 </body>
 
 </html>

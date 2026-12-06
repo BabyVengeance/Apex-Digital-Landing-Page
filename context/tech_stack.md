@@ -8,7 +8,7 @@
   - Spring-lerp floating hover previews (`portfolio-hover-preview`)
   - Speed Simulator & Live ROI Calculator
   - High-performance responsive browser mockup showcases
-  - RAG Chatbot Client Engine (`chatbot-rag.js`)
+  - Typebot Speed-to-Lead chat bubble (embed at the end of `index.html`; bot `apex-speed-to-lead` on typebot.co; leads go to the Leads_Inbound sheet and an email alert)
 - **Typography**: Space Grotesk / Inter / Cormorant Garamond (client-dependent).
 - **Compliance & Security**: OWASP Top 10, WCAG 2.2 AA accessibility, strict POPIA compliance, structured schema markup (Organization, ItemList, Physician, LocalBusiness).
 

@@ -1,10 +1,9 @@
-const CACHE_NAME = 'apex-cache-v27';
+const CACHE_NAME = 'apex-cache-v28';
 const ASSETS = [
   '/',
   '/index.html',
   '/styles.css',
   '/app.js',
-  '/chatbot-rag.js',
   '/case-studies/',
   '/case-studies/index.html',
   '/case-studies/styles.css',

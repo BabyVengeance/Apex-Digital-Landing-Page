@@ -5559,3 +5559,30 @@ body:has(.modal-overlay.active) .chat-launcher-label {
 @media (prefers-reduced-motion: reduce) {
   .chat-launcher-label { transition: none; }
 }
+
+/* Close button pinned to the top-right corner of the open Typebot panel (position set in index.html) */
+.chat-close-btn {
+  position: fixed;
+  top: 6px;
+  right: 6px;
+  z-index: 42424243;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--champagne);
+  background: #0B0B0F;
+  color: #F5F5F7;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+.chat-close-btn[hidden] { display: none; }
+.chat-close-btn:hover { background: #1A1A20; }
+.chat-close-btn:active { transform: scale(0.96); }
+.chat-close-btn:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .chat-close-btn { transition: none; }
+}

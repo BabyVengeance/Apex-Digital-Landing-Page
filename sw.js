@@ -1,4 +1,4 @@
-const CACHE_NAME = 'apex-cache-v28';
+const CACHE_NAME = 'apex-cache-v29';
 const ASSETS = [
   '/',
   '/index.html',
@@ -41,6 +41,9 @@ self.addEventListener('fetch', (e) => {
 
   try {
     const url = new URL(e.request.url);
+    // Leave other sites (CDNs, fonts, analytics, the chat) to the browser: fetching them from the
+    // worker runs them through the worker's CSP connect-src, which blocks them.
+    if (url.origin !== self.location.origin) return;
     const pathname = url.pathname;
 
     if (

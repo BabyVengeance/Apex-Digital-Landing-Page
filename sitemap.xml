@@ -21,4 +21,22 @@
       <image:title>Apex Digital SA ROI Case Study Showroom</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://apexdigitalsa.com/privacy-policy/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://apexdigitalsa.com/terms-of-service/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://apexdigitalsa.com/cookie-policy/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
 </urlset>

@@ -1,9 +1,14 @@
-const CACHE_NAME = 'apex-cache-v29';
+const CACHE_NAME = 'apex-cache-v31';
 const ASSETS = [
   '/',
   '/index.html',
   '/styles.css',
   '/app.js',
+  '/legal.css',
+  '/legal.js',
+  '/privacy-policy/',
+  '/terms-of-service/',
+  '/cookie-policy/',
   '/case-studies/',
   '/case-studies/index.html',
   '/case-studies/styles.css',

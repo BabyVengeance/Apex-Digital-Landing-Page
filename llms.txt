@@ -68,3 +68,8 @@ Apex Digital SA (Pty) Ltd is a premier web development, Generative Engine Optimi
   **A:** Yes. Apex Digital collaborates directly with specialized, enterprise-grade cloud and infrastructure partners to provide end-to-end operational coverage. We orchestrate DNS configuration, cloud hosting deployment, domain provisioning, and business email integration (such as Google Workspace or Microsoft 365) in tandem with our infrastructure partners. Every deployment is tailored to your business architecture—contact us during your discovery consultation for specific setup requirements.
 - **Q: Who owns the website code upon completion, and how are ongoing updates handled?**
   **A:** You own 100% of your website code, repository access, and design assets upon full project completion—free from monthly builder hostage fees. To maintain peak operational performance, we offer structured ongoing maintenance tiers: pure technical support (security hardening, continuous backups, and framework updates) as well as hybrid Growth tiers (technical maintenance + ongoing SEO authority to preserve ranking power). Bespoke SLA retainers are also custom-tailored post-launch based on your team's exact operational requirements.
+
+## Legal & Governance Pages
+- **Privacy Policy:** https://apexdigitalsa.com/privacy-policy/
+- **Terms of Service:** https://apexdigitalsa.com/terms-of-service/
+- **Cookie Policy:** https://apexdigitalsa.com/cookie-policy/

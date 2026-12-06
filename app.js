@@ -877,43 +877,19 @@ function closeModal() {
   if (modal) modal.classList.remove('active');
 }
 
+const LEGAL_POLICY_ROUTES = {
+  popia: '/privacy-policy/',
+  terms: '/terms-of-service/',
+  cookies: '/cookie-policy/'
+};
+
 function openLegalModal(tabId = 'popia') {
-  const modal = document.getElementById('legal-modal');
-  if (modal) {
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    switchLegalTab(tabId);
-  }
+  window.location.assign(LEGAL_POLICY_ROUTES[tabId] || '/privacy-policy/');
 }
 
-function closeLegalModal() {
-  const modal = document.getElementById('legal-modal');
-  if (modal) {
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-}
+function closeLegalModal() {}
 
-function switchLegalTab(tabId) {
-  const tabs = document.querySelectorAll('.legal-tab-btn');
-  const contents = document.querySelectorAll('.legal-tab-content');
-
-  tabs.forEach(tab => {
-    if (tab.dataset.tab === tabId) {
-      tab.classList.add('active');
-    } else {
-      tab.classList.remove('active');
-    }
-  });
-
-  contents.forEach(content => {
-    if (content.id === `legal-tab-${tabId}`) {
-      content.classList.add('active');
-    } else {
-      content.classList.remove('active');
-    }
-  });
-}
+function switchLegalTab() {}
 
 // Global window mappings
 window.openLegalModal = openLegalModal;

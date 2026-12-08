@@ -1,0 +1,40 @@
+---
+import { nav } from '../data/site.js';
+const path = Astro.url.pathname;
+const isActive = (href) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-outline" id="cursor-outline"></div>
+<div id="scroll-progress"></div>
+
+<nav class="navbar" id="navbar" aria-label="Main">
+  <div class="container nav-container">
+    <a href="/" class="nav-brand" aria-label="Apex Digital SA home">
+      <img src="/assets/images/logo-dark-no-text.webp" alt="Apex Digital SA" class="nav-logo" id="nav-logo-img" width="64" height="80">
+    </a>
+    <ul class="nav-links">
+      {nav.map((item) => (
+        <li><a href={item.href} class="nav-link" aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+      ))}
+      <li class="mobile-only-nav-item"><a href="/work/" class="nav-link nav-link-casestudies" aria-current={isActive('/work/') ? 'page' : undefined}>Our work</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Switch between light and dark theme">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+      <a href="/work/" class="btn-champagne-inverse nav-casestudies-btn" id="nav-case-studies-btn">Our work</a>
+      <button type="button" class="btn-champagne nav-cta-btn" onclick="openModal()">Free audit + demo</button>
+      <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open the menu" aria-expanded="false">
+        <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { projects, proofLine, industries } from '../../data/site.js';
+
+const crumbs = [{ name: 'Our work', path: '/work/' }];
+const industryName = (slug) => industries.find((i) => i.slug === slug)?.short;
+---
+<Base
+  title="Our work | Client websites by Apex Digital SA, Durban"
+  description="Live websites and online stores Apex Digital SA has built for South African businesses, from a plastic surgery practice in Umhlanga to a freight company and an international cosmetics store."
+  pageType="CollectionPage"
+  breadcrumbs={crumbs}
+  itemList={projects.map((p) => ({ name: p.name, url: p.url }))}
+>
+  <PageHero
+    title="Our work"
+    lede={`These are live websites and stores we have built for South African businesses, from medical practices in Durban to an international cosmetics brand. ${proofLine}`}
+    crumbs={crumbs}
+    wf="browser"
+    secondary={{ label: 'See our services', href: '/services/' }}
+  />
+
+  <section class="page-section">
+    <div class="container">
+      <ul class="work-grid">
+        {projects.map((p) => (
+          <li class="work-card">
+            <a href={p.url} target="_blank" rel="noopener noreferrer" class="work-card-media" aria-label={`Open the ${p.name} website in a new tab`}>
+              <img src={p.preview} alt={`Homepage of the ${p.name} website`} width="680" height="382" loading="lazy">
+            </a>
+            <div class="work-card-body">
+              <p class="article-meta">{p.sector}</p>
+              <h2>{p.name}</h2>
+              <p>{p.built}</p>
+              <div class="work-card-links">
+                <a href={p.url} target="_blank" rel="noopener noreferrer" class="card-link">Visit {p.domain} <Icon name="external" size={14} /></a>
+                {p.industries?.[0] && <a href={`/industries/${p.industries[0]}/`} class="card-link">{industryName(p.industries[0])} <Icon name="arrow" size={14} /></a>}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title="Want to see what yours could look like?" body="Every free Growth Audit includes a website demo built around your business, so you can see the difference before you decide anything." />
+</Base>

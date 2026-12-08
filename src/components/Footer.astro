@@ -1,0 +1,79 @@
+---
+import Icon from './Icon.astro';
+import { org, socials, services } from '../data/site.js';
+const year = 2026;
+---
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/assets/images/logo-dark-no-text.webp" alt="Apex Digital SA" id="footer-logo-img" width="64" height="80" loading="lazy">
+        <p>
+          Apex Digital SA is a growth partner for South African businesses. Website, SEO, social media, automation,
+          reviews and brand under one team and one monthly invoice. Based in Durban, working across South Africa.
+        </p>
+        <div class="footer-social-strip">
+          {socials.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener noreferrer" class="nav-social-btn footer-social-btn" aria-label={`Apex Digital SA on ${s.name}`}>
+              <Icon name={s.name} />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="footer-nav-col">
+        <h2 class="footer-title">What we do</h2>
+        <ul class="footer-links">
+          {services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.short}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="footer-nav-col">
+        <h2 class="footer-title">Company</h2>
+        <ul class="footer-links">
+          <li><a href="/growth-audit/">Free Growth Audit</a></li>
+          <li><a href="/growth-engine/">The Growth Engine</a></li>
+          <li><a href="/work/">Our work</a></li>
+          <li><a href="/industries/">Who we help</a></li>
+          <li><a href="/international/">Working internationally</a></li>
+          <li><a href="/insights/">Insights</a></li>
+          <li><a href="/about/">About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-nav-col">
+        <h2 class="footer-title">Policies</h2>
+        <ul class="footer-links">
+          <li><a href="/privacy-policy/">Privacy policy</a></li>
+          <li><a href="/terms-of-service/">Terms of service</a></li>
+          <li><a href="/cookie-policy/">Cookie policy</a></li>
+          <li><a href="/sitemap/">Site map</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact-col">
+        <h2 class="footer-title">Contact</h2>
+        <ul class="footer-links footer-social-links">
+          <li><a href={`mailto:${org.email}`}><Icon name="mail" size={14} /><span>{org.email}</span></a></li>
+          <li><a href={org.phoneHref}><Icon name="phone" size={14} /><span>{org.phoneDisplay}</span></a></li>
+          <li><a href={org.whatsappHref} target="_blank" rel="noopener noreferrer"><Icon name="WhatsApp" size={14} /><span>WhatsApp us</span></a></li>
+          <li><a href={org.gbpShare} target="_blank" rel="noopener noreferrer"><Icon name="pin" size={14} /><span>Durban, KwaZulu-Natal</span></a></li>
+          <li class="footer-review-item">
+            <a href={org.gbpShare} target="_blank" rel="noopener noreferrer" class="footer-review-badge">
+              <Icon name="star" size={14} /><span>Review us on Google</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>&copy; {year} {org.legalName}. Reg. {org.registration}. All rights reserved.</div>
+      <div class="footer-legal-links">
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms-of-service/">Terms</a>
+        <a href="/cookie-policy/">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>

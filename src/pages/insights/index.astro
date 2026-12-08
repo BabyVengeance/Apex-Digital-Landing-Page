@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE_URL } from '../../data/site.js';
+
+const posts = (await getCollection('insights')).sort((a, b) => b.data.published.localeCompare(a.data.published) || a.data.title.localeCompare(b.data.title));
+const fmt = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const crumbs = [{ name: 'Insights', path: '/insights/' }];
+---
+<Base
+  title="Insights | Plain answers on websites, search, reviews and automation | Apex Digital SA"
+  description="Practical guides for South African business owners: the Google Map Pack, reviews, profile suspensions, reply speed, WhatsApp and POPIA, AI search and what marketing costs."
+  pageType="CollectionPage"
+  breadcrumbs={crumbs}
+  itemList={posts.map((p) => ({ name: p.data.title, url: `${SITE_URL}/insights/${p.id}/` }))}
+>
+  <PageHero
+    title="Insights for business owners"
+    lede="Plain answers to the questions South African business owners ask us most: whether they need a new website, how fast to reply to enquiries, how to get into the Google Map Pack and more reviews within the rules, what POPIA means for WhatsApp, how AI search picks which businesses to recommend, and what a website and marketing partner costs."
+    crumbs={crumbs}
+    wf="guides"
+    primary=""
+    secondary={{ label: 'Get a free Growth Audit', href: '/growth-audit/' }}
+  />
+
+  <section class="page-section">
+    <div class="container">
+      <ul class="article-list">
+        {posts.map((p) => (
+          <li><a href={`/insights/${p.id}/`}><div><h2>{p.data.title}</h2><p>{p.data.description}</p></div><time datetime={p.data.published}>{fmt(p.data.published)}</time></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title="Rather we just looked for you?" body="Send us your website or social page. We will tell you which of these problems is costing you the most clients, and show you a demo of the fix." />
+</Base>

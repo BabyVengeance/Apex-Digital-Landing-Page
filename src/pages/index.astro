@@ -1,0 +1,402 @@
+---
+import Base from '../layouts/Base.astro';
+import IntakeForm from '../components/IntakeForm.astro';
+import Icon from '../components/Icon.astro';
+import { org, services, projects, proofLine, auditAreas, leaks } from '../data/site.js';
+import { homeFaqs } from '../data/faqs.js';
+import { tiers } from '../data/tiers.js';
+
+const flagship = projects[0];
+const listed = projects.slice(1);
+const listing = {
+  'New You Medical': ['Aesthetic medicine, four branches', 'Treatment pages and booking'],
+  'Human Aid SA': ['Humanitarian non-profit', 'Donation paths and galleries'],
+  'Compass Logistics': ['Freight and SADC transport', 'B2B quote requests'],
+  'Jobe Gas': ['LPG supply and installations', 'Shopify store'],
+  'Colour Correct': ['Cosmetics, international', 'Overseas store and shipping'],
+  'Ayesha M Jewellery': ['Custom leather goods', 'Design-your-own wallet'],
+  'Boss Rides': ['Vehicle customisation', 'Showroom website'],
+  'Althea Soul': ['Hypnotherapy practice, online', 'Programmes and call booking'],
+  'Blue Ocean Realty': ['Luxury property, KwaZulu-Natal', 'Residential and commercial mandates'],
+};
+const steps = [
+  { step: 'Step 1', name: 'Audit', wf: 'scan', body: 'We look at your whole online presence the way a new customer would and find where enquiries are slipping away. Free, with a website demo of the fix.' },
+  { step: 'Step 2', name: 'Plug', wf: 'bridge', body: 'We fix the biggest leaks first: the website, Google profile, reviews, booking, automation. Whatever brings you the most clients soonest.' },
+  { step: 'Step 3', name: 'Run', wf: 'loop', body: 'We keep it all running every month: content posted, reviews asked for, enquiries answered, changes made. You get on with the business.' },
+];
+---
+<Base
+  title="Durban growth partner: websites, SEO, AI | Apex Digital SA"
+  description="Apex Digital SA, Durban: we find where your business loses clients online, fix it with websites, search, automation and reviews, and keep it running."
+  pageType="WebPage"
+  faqs={homeFaqs}
+  bodyClass="page-home"
+  loader={true}
+>
+  <!-- Hero: the wireframe peak is the one memorable element on the site -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-tag">Durban growth partner</div>
+        <h1 class="hero-title" id="hero-title">
+          <span class="hero-title-line"><span class="hero-title-inner">You run the business.</span></span>
+          <span class="hero-title-line"><span class="hero-title-inner text-champagne-gradient">We bring the clients.</span></span>
+        </h1>
+        <p class="hero-description" id="hero-desc">
+          Apex Digital SA finds where your business is losing customers online, fixes it with websites, Google search,
+          automation and reviews, then keeps it all running every month. One partner, one plan, one point of contact.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn-champagne" onclick="openModal()">
+            Get my free audit and demo
+            <Icon name="arrow" size={16} />
+          </button>
+          <a href="#how-it-works" class="btn-outline-luxury">See how it works</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-peak-stage" aria-hidden="true">
+      <canvas class="hero-wf" data-wf="peak" data-wf-callout="hero-peak-callout"></canvas>
+      <div class="hero-peak-callout" id="hero-peak-callout">
+        <span class="hero-peak-tag">
+          <svg class="hero-peak-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M6 1.5L10.75 9.75H1.25L6 1.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
+          </svg>
+          <span class="hero-peak-label">Your business with us</span>
+        </span>
+        <span class="hero-peak-stem"></span>
+        <span class="hero-peak-dot"></span>
+      </div>
+      <div class="hero-comp-node hero-comp-labeled" id="hero-comp-0">
+        <span class="hero-comp-tag">Competitors</span>
+        <span class="hero-comp-stem"></span>
+        <span class="hero-comp-dot"></span>
+      </div>
+      <div class="hero-comp-node" id="hero-comp-1">
+        <span class="hero-comp-dot"></span>
+      </div>
+      <div class="hero-comp-node" id="hero-comp-2">
+        <span class="hero-comp-dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero-stats-section" aria-label="Apex Digital SA in numbers">
+    <div class="container">
+      <div class="hero-stats-strip">
+        <div class="stat-item"><div class="stat-number">{projects.length}</div><div class="stat-label">Client websites live today</div></div>
+        <div class="stat-item"><div class="stat-number">{services.length}</div><div class="stat-label">Services under one partner</div></div>
+        <div class="stat-item"><div class="stat-number">{auditAreas.length}</div><div class="stat-label">Areas checked in every free audit</div></div>
+        <div class="stat-item"><div class="stat-number">1</div><div class="stat-label">Point of contact for all of it</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-container" aria-label="What the free Growth Audit checks">
+    <div class="marquee-track">
+      {[...auditAreas, ...auditAreas].map((a, i) => (
+        <div class="marquee-item" aria-hidden={i >= auditAreas.length ? 'true' : undefined}>{a.name} <span class="dot"></span></div>
+      ))}
+    </div>
+  </div>
+
+  <!-- The leaks -->
+  <section class="leaks-section" id="leaks">
+    <div class="container leaks-grid">
+      <div class="leaks-intro">
+        <span class="section-tag">Where clients slip away</span>
+        <h2 class="leaks-title">Most businesses are not short of customers. They lose them on the way in.</h2>
+        <p class="leaks-lead">
+          These are the six leaks we find most often when we audit South African businesses. Each one quietly sends
+          people to a competitor, and most owners never see it happen.
+        </p>
+        <button type="button" class="btn-outline-luxury" onclick="openModal()">Find my leaks for free</button>
+      </div>
+      <ol class="leak-list" data-stagger>
+        {leaks.map((l) => (
+          <li class="leak-row">
+            <h3 class="leak-name">{l.title}</h3>
+            <p class="leak-body">{l.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Audit, Plug, Run: the only numbered sequence on the site -->
+  <section class="agency-section" id="how-it-works">
+    <div class="container">
+      <div class="agency-grid">
+        <div class="agency-header-col">
+          <span class="section-tag">How it works</span>
+          <h2 class="agency-headline">
+            Audit, plug, run. <span class="text-champagne-gradient">One partner</span> for everything that brings you clients.
+          </h2>
+
+          <div class="ecosystem-canvas-card border-beam-card desktop-only" id="ecosystem-canvas-card">
+            <canvas id="ecosystem-canvas" aria-hidden="true"></canvas>
+            <div class="ecosystem-center-badge">
+              <div class="badge-ring-pulse"></div>
+              <img src="/assets/images/logo-dark-no-text.webp" alt="" class="center-badge-logo" width="60" height="60" loading="lazy">
+            </div>
+            <div class="node-tag tag-top-left" id="node-tag-tl">Website</div>
+            <div class="node-tag tag-top-right" id="node-tag-tr">Google and AI search</div>
+            <div class="node-tag tag-bottom-left" id="node-tag-bl">Automation</div>
+            <div class="node-tag tag-bottom-right" id="node-tag-br">Reviews</div>
+          </div>
+
+          <div class="mobile-ecosystem-pills">
+            {['Website', 'Google and AI search', 'Automation', 'Reviews'].map((label) => (
+              <div class="mobile-pill-card"><span class="pill-icon" aria-hidden="true"><Icon name="check" size={15} /></span><span class="pill-text">{label}</span></div>
+            ))}
+          </div>
+        </div>
+        <div class="agency-content-col">
+          <p class="agency-manifesto-text">
+            Apex Digital SA is a growth partner based in Durban. Instead of selling you a website and leaving, we take
+            responsibility for how your business shows up online and how quickly enquiries turn into customers.
+          </p>
+          <ol class="agency-pillars-grid method-steps">
+            {steps.map((s) => (
+              <li class="agency-pillar-card method-step">
+                <canvas class="method-wf" data-wf={s.wf} aria-hidden="true"></canvas>
+                <div>
+                  <div class="pillar-num">{s.step}</div>
+                  <h3 class="pillar-title">{s.name}</h3>
+                  <p class="pillar-desc">{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we plug -->
+  <section class="capabilities-section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What we plug</span>
+        <h2 class="section-title">Eight ways we <span class="text-champagne-gradient">bring you clients</span></h2>
+        <p class="section-subtitle">Each one works on its own. The first six run together as the Apex Growth Engine; ads and content creation are quoted on top when you need them. If something else would get you clients, we will make a plan for it.</p>
+      </div>
+      <div class="capabilities-grid">
+        {services.map((s) => (
+          <a href={`/services/${s.slug}/`} class="capability-card border-beam-card col-3 service-card">
+            <canvas class="card-wf" data-wf={s.wireframe} aria-hidden="true"></canvas>
+            <div>
+              <span class="card-num">{s.short}</span>
+              <h3 class="card-title">{s.name}</h3>
+              <p class="card-desc">{s.line}</p>
+            </div>
+            <span class="card-link">How it works <Icon name="arrow" size={14} /></span>
+          </a>
+        ))}
+      </div>
+      <p class="section-subtitle" style="margin-top: 40px;">We work with solo operators, small local businesses and growing companies across almost every sector, from law firms and trades to clinics and online stores. <a href="/industries/" class="text-champagne">See who we help</a>.</p>
+    </div>
+  </section>
+
+  <!-- Growth Engine tiers: what each includes, never a price -->
+  <section class="simulator-section lattice-backdrop" id="growth-engine">
+    <div class="container">
+      <div class="simulator-card border-beam-card">
+        <div class="section-header" style="margin-bottom: 36px;">
+          <span class="section-tag">The Apex Growth Engine</span>
+          <h2 class="section-title">Pick how much <span class="text-champagne-gradient">we take off your plate</span></h2>
+          <p class="section-subtitle">Three monthly levels. Every one includes your website, hosting, upkeep and marketing, run by us. Pricing depends on your business, so we quote after your free audit.</p>
+        </div>
+
+        <div class="tier-picker" data-tier-picker>
+          <div class="calc-btn-group" role="tablist" aria-label="Growth Engine levels">
+            {tiers.map((t, i) => (
+              <button type="button" class={`calc-tier-btn${i === 1 ? ' active' : ''}`} role="tab" id={`tier-tab-${t.id}`} aria-controls={`tier-panel-${t.id}`} aria-selected={i === 1 ? 'true' : 'false'} tabindex={i === 1 ? 0 : -1} data-tier={t.id}>
+                <span class="btn-tier-name">{t.name}</span>
+                <span class="btn-tier-price">{t.tagline}</span>
+              </button>
+            ))}
+          </div>
+          {tiers.map((t, i) => (
+            <div class="tier-panel" role="tabpanel" id={`tier-panel-${t.id}`} aria-labelledby={`tier-tab-${t.id}`} hidden={i !== 1}>
+              <div class="tier-panel-copy">
+                <h3 class="tier-name">{t.name}</h3>
+                <p class="tier-for">{t.forWho}</p>
+              </div>
+              <ul class="calc-deliverables-list tier-includes">
+                {t.includes.map((item) => (
+                  <li><Icon name="check" size={14} /> <span>{item}</span></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div class="tier-actions">
+          <button type="button" class="btn-champagne" onclick="openModal()">Ask what my level would cost <Icon name="arrow" size={14} /></button>
+          <a href="/growth-engine/" class="btn-outline-luxury">How the Growth Engine works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof -->
+  <section class="capabilities-section" id="portfolio" style="background: var(--bg-pitch); border-top: 1px solid var(--border-subtle);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our work</span>
+        <h2 class="section-title">Live websites, <span class="text-champagne-gradient">real businesses</span></h2>
+        <p class="section-subtitle">{proofLine}</p>
+      </div>
+
+      <div class="capability-card col-12 border-beam-card flagship-card">
+        <div class="flagship-content-row">
+          <div class="flagship-info-col">
+            <span class="card-num">Medical practice, Umhlanga</span>
+            <h3 class="card-title flagship-title">Dr Susan Johnson <span class="flagship-domain">({flagship.domain})</span></h3>
+            <p class="card-desc flagship-desc">
+              A practice website for a plastic and reconstructive surgeon in Umhlanga, Durban. Clear procedure pages,
+              a simple path to book a consultation, POPIA-aware forms and medical structured data so Google understands
+              the practice.
+            </p>
+          </div>
+          <div class="flagship-cta-col">
+            <a href={flagship.url} target="_blank" rel="noopener noreferrer" class="btn-champagne flagship-btn" data-preview={flagship.preview}>
+              Visit the live site
+              <Icon name="external" size={14} />
+            </a>
+          </div>
+        </div>
+
+        <div class="flagship-preview-showcase">
+          <div class="flagship-browser-header">
+            <div class="browser-dots" aria-hidden="true">
+              <span class="browser-dot dot-red"></span><span class="browser-dot dot-yellow"></span><span class="browser-dot dot-green"></span>
+            </div>
+            <div class="browser-address-bar">
+              <span class="browser-url-text">{flagship.url}</span>
+            </div>
+          </div>
+          <a href={flagship.url} target="_blank" rel="noopener noreferrer" class="flagship-preview-viewport flagship-preview-link" aria-label="Open the live website: Dr Susan Johnson, in a new tab" data-preview={flagship.preview}>
+            <picture>
+              <source media="(max-width: 768px)" srcset="/assets/images/preview_drsusan_mobile.webp" type="image/webp">
+              <source srcset="/assets/images/preview_drsusan.webp" type="image/webp">
+              <img src="/assets/images/preview_drsusan.webp" alt="Homepage of the Dr Susan Johnson plastic surgery website" class="flagship-preview-img" loading="lazy" width="1838" height="901">
+            </picture>
+            <div class="flagship-preview-overlay">
+              <span class="flagship-preview-badge"><Icon name="external" size={14} /> Open the live website</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="card-tags" style="margin-top: 24px;">
+          <span class="card-tag">Procedure pages</span>
+          <span class="card-tag">Consultation enquiry path</span>
+          <span class="card-tag">POPIA-aware forms</span>
+          <span class="card-tag">Medical structured data</span>
+        </div>
+      </div>
+
+      <div class="works-list-container">
+        {listed.map((p) => (
+          <a href={p.url} target="_blank" rel="noopener noreferrer" class="work-list-item" data-preview={p.preview}>
+            <div class="work-item-left">
+              <h3 class="work-item-name">{p.name}</h3>
+            </div>
+            <div class="work-item-right">
+              <span class="work-item-category">{listing[p.name][0]}</span>
+              <span class="work-item-badge">{listing[p.name][1]}</span>
+              <div class="work-item-arrow"><Icon name="external" size={16} /></div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="proof-more">
+        <a href="/work/" class="btn-champagne">See what we built for each client <Icon name="arrow" size={14} /></a>
+        <a href="/insights/" class="btn-outline-luxury">Read our guides for business owners</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leak Finder: the site's interactive tool -->
+  <section class="auditor-section leak-finder-section" id="leak-finder">
+    <div class="container">
+      <div class="auditor-card border-beam-card leak-finder">
+        <div class="section-header" style="margin-bottom: 28px;">
+          <span class="section-tag">Leak Finder</span>
+          <h2 class="section-title">Where is your business <span class="text-champagne-gradient">most likely leaking?</span></h2>
+          <p class="section-subtitle">Two questions. We will show you the three leaks we usually find first in businesses like yours. Nothing is sent anywhere until you ask for the audit.</p>
+        </div>
+
+        <form class="leak-finder-form" data-leak-finder>
+          <fieldset class="lf-group">
+            <legend class="lf-legend">1. What kind of business do you run?</legend>
+            <div class="lf-options" id="lf-type"></div>
+          </fieldset>
+          <fieldset class="lf-group">
+            <legend class="lf-legend">2. What frustrates you most right now?</legend>
+            <div class="lf-options" id="lf-pain"></div>
+          </fieldset>
+        </form>
+
+        <div class="lf-result" id="lf-result" aria-live="polite" hidden>
+          <h3 class="lf-result-title" id="lf-result-title"></h3>
+          <ol class="lf-result-list" id="lf-result-list"></ol>
+          <p class="lf-result-note">These are patterns from our own audits, not a diagnosis of your business. The free Growth Audit checks yours properly.</p>
+          <button type="button" class="btn-champagne" onclick="openModal()">Check my business for free <Icon name="arrow" size={14} /></button>
+        </div>
+        <noscript><p class="lf-result-note">The Leak Finder needs JavaScript. You can still <a href="/growth-audit/">request a free Growth Audit</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Questions</span>
+        <h2 class="section-title">What business owners <span class="text-champagne-gradient">ask us first</span></h2>
+        <p class="section-subtitle">Straight answers about how working with Apex Digital SA works.</p>
+      </div>
+      <div class="faq-grid" style="max-width: 900px; margin: 0 auto;">
+        {homeFaqs.map((f, i) => (
+          <div class="faq-item">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" onclick="toggleFaq(event)" aria-expanded="false" aria-controls={`faq-content-${i + 1}`}>
+                <span>{f.q}</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-content" id={`faq-content-${i + 1}`}>
+              <p>{f.a}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="strategy-section lattice-backdrop" id="strategy">
+    <div class="container">
+      <div class="strategy-card border-beam-card">
+        <div class="section-header">
+          <span class="section-tag">Free Growth Audit</span>
+          <h2 class="section-title">Find out where your <span class="text-champagne-gradient">clients are going</span></h2>
+          <p class="section-subtitle">
+            Tell us about your business. We check all {auditAreas.length} areas, show you what is costing you enquiries,
+            and build a free website demo of the fix. No cost and no obligation.
+          </p>
+        </div>
+
+        <IntakeForm />
+
+        <p class="strategy-alt">
+          Prefer to talk? WhatsApp <a href={org.whatsappHref} target="_blank" rel="noopener">{org.phoneDisplay}</a>
+          or email <a href={`mailto:${org.email}`}>{org.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline src="/js/home.js?v=1.0" defer></script>
+</Base>

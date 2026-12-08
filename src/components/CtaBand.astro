@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import { org } from '../data/site.js';
+interface Props { title?: string; body?: string }
+const {
+  title = 'Find out where your clients are going',
+  body = 'Ask for a free Growth Audit. We check your website, Google profile, reviews, social media and how enquiries are handled, then build you a free website demo of the fix.',
+} = Astro.props;
+---
+<section class="page-section">
+  <div class="container">
+    <div class="cta-band border-beam-card">
+      <div>
+        <h2>{title}</h2>
+        <p>{body}</p>
+      </div>
+      <div class="cta-actions">
+        <button type="button" class="btn-champagne" onclick="openModal()">Get my free audit and demo <Icon name="arrow" size={14} /></button>
+        <a href={org.whatsappHref} class="btn-outline-luxury" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+    </div>
+  </div>
+</section>

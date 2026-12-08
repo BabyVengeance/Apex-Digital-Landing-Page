@@ -1,0 +1,134 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { services, projects, industries } from '../../data/site.js';
+import { serviceContent } from '../../data/serviceContent.js';
+import { serviceSteps } from '../../data/serviceSteps.js';
+import { industryContent } from '../../data/industryContent.js';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug } }));
+}
+
+const { slug } = Astro.params;
+const service = services.find((s) => s.slug === slug);
+const c = serviceContent[slug];
+const related = projects.filter((p) => c.projects.includes(p.name));
+const others = services.filter((s) => s.slug !== slug);
+// Who this service suits, derived from the who-we-help pages that recommend it, sectors first.
+const audiences = industries
+  .filter((i) => industryContent[i.slug]?.approach.some(([, , svc]) => svc === slug))
+  .sort((x, y) => (x.kind === y.kind ? 0 : x.kind === 'sector' ? -1 : 1))
+  .slice(0, 6);
+const crumbs = [{ name: 'Services', path: '/services/' }, { name: service.short, path: `/services/${slug}/` }];
+---
+<Base
+  title={c.metaTitle}
+  description={c.metaDescription}
+  breadcrumbs={crumbs}
+  service={{ name: service.name, type: c.serviceType, description: c.lede }}
+  faqs={c.faqs}
+>
+  <PageHero title={c.h1} lede={c.lede} crumbs={crumbs} wf={service.wireframe} secondary={{ label: 'See our work', href: '/work/' }} />
+
+  <section class="page-section">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">What you get</span>
+        <h2 class="section-title">What is included</h2>
+        <p class="answer">Everything below is done for you. You tell us about your business and approve the work; we do the rest and keep it running.</p>
+      </div>
+      <ul class="split-list">
+        {c.includes.map(([t, b]) => (
+          <li><h3>{t}</h3><p>{b}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section alt">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">Is this for you?</span>
+        <h2 class="section-title">Signs you need this</h2>
+      </div>
+      <div>
+        <ul class="split-list signs-list">
+          {c.signs.map((s) => (<li><p>{s}</p></li>))}
+        </ul>
+        {audiences.length > 0 && (
+          <p class="answer" style="margin-top: 32px;">
+            Often used by {audiences.map((i, n) => (
+              <Fragment>{n > 0 && (n === audiences.length - 1 ? ' and ' : ', ')}<a href={`/industries/${i.slug}/`} class="text-champagne">{i.phrase}</a></Fragment>
+            ))}. <a href="/industries/" class="text-champagne">See everyone we help</a>.
+          </p>
+        )}
+        {service.quotedSeparately ? (
+          <p class="answer" style="margin-top: 32px;">
+            {service.short} is quoted separately because it needs its own budget. It works alongside any level of the
+            <a href="/growth-engine/" class="text-champagne">Apex Growth Engine</a>, run by the same team that looks after your website and search.
+          </p>
+        ) : (
+          <p class="answer" style="margin-top: 32px;">
+            {service.short} works best as part of the <a href="/growth-engine/" class="text-champagne">Apex Growth Engine</a>,
+            where one team looks after your website, search, social media, automation and reviews together.
+          </p>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">How it works</span>
+        <h2 class="section-title">How does {service.phrase} work with us?</h2>
+      </div>
+      <ol class="timeline-steps">
+        {serviceSteps[slug].map(([t, b], i) => (
+          <li><span class="step-label">Step {i + 1}</span><h3>{t}</h3><p>{b}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="page-section alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Our work</span>
+          <h2 class="section-title">Where we have done this</h2>
+        </div>
+        <div class="card-row" style={`--cols: ${Math.min(related.length, 3)}`}>
+          {related.map((p) => (
+            <a href={p.url} target="_blank" rel="noopener noreferrer">
+              <h3>{p.name}</h3>
+              <p class="article-meta">{p.sector}</p>
+              <p>{p.built}</p>
+              <span class="card-link">Visit {p.domain} <Icon name="external" size={14} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <FaqBlock faqs={c.faqs} title={`${service.short}: common questions`} />
+
+  <section class="page-section alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">More ways we help</span>
+        <h2 class="section-title">Other services</h2>
+      </div>
+      <ul class="related-links">
+        {others.map((s) => (<li><a href={`/services/${s.slug}/`}>{s.name}</a></li>))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title={`See what ${service.phrase} would change for you`} body={`Ask for a free Growth Audit. We check how your business is doing on ${service.phrase} and everything else that brings you enquiries, and build a free website demo of the fix.`} />
+</Base>

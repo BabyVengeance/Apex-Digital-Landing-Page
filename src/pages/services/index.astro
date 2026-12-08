@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { services, SITE_URL } from '../../data/site.js';
+
+const crumbs = [{ name: 'Services', path: '/services/' }];
+// Written for this hub only; the homepage cards and the service pages each say it their own way.
+const fixes = {
+  'website-design': 'Fixes a site that is slow on a phone, unclear about what you do, or hard to contact you from.',
+  seo: 'Fixes being missing from Google, Maps and AI answers when people nearby search for your service.',
+  'social-media-marketing': 'Fixes quiet profiles and posts that get likes but never lead to an enquiry.',
+  'ai-automation': 'Fixes enquiries that wait overnight, and admin that eats the hours you should spend on clients.',
+  'reviews-and-reputation': 'Fixes a thin or stale Google rating that makes new customers pick the business next door.',
+  'brand-identity': 'Fixes a logo and look that do not match the quality of your work, or change from place to place.',
+  'google-ads': 'Fixes waiting months for rankings when you need enquiries now, and ad money spent on clicks that never call.',
+  'content-creation': 'Fixes social pages that went quiet because nobody had time to make posts that look like your business.',
+};
+---
+<Base
+  title="Services | Websites, SEO, ads, social, content and AI automation | Apex Digital SA"
+  description="The eight services Apex Digital SA uses to bring South African businesses more clients: websites, SEO and AI search, Google Ads, social media, content creation, AI automation, reviews and brand."
+  pageType="CollectionPage"
+  breadcrumbs={crumbs}
+  itemList={services.map((s) => ({ name: s.name, url: `${SITE_URL}/services/${s.slug}/` }))}
+>
+  <PageHero
+    title="Everything that brings you clients, from one partner"
+    lede="Apex Digital SA offers eight services: websites, SEO and AI search, Google Ads and paid social, social media, content creation, AI automation, Google reviews and brand identity. Each one fixes a different place where customers slip away. Six of them run together as the Apex Growth Engine, with one team and one point of contact; ads and content creation need their own budget, so we quote them separately."
+    crumbs={crumbs}
+    wf="hub"
+    secondary={{ label: 'How the Growth Engine works', href: '/growth-engine/' }}
+  />
+
+  <section class="page-section">
+    <div class="container">
+      <div class="card-row" style="--cols: 4">
+        {services.map((s) => (
+          <a href={`/services/${s.slug}/`}>
+            <canvas data-wf={s.wireframe} aria-hidden="true"></canvas>
+            <h2 class="card-row-title">{s.name}</h2>
+            <p>{fixes[s.slug]}</p>
+            <span class="card-link">How it works <Icon name="arrow" size={14} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section alt">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">Something else?</span>
+        <h2 class="section-title">If it gets you clients, we will make a plan</h2>
+      </div>
+      <div class="prose">
+        <p>Most businesses do not need all eight at once. The free Growth Audit shows which leak costs you the most enquiries, and we start there.</p>
+        <p>If what your business needs is not on this list, such as an online store, a quote calculator, a client portal or a booking system, ask us. We build those too, as part of the plan.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Not sure which service you need?" body="Most owners are not. The free Growth Audit finds the leak that costs you the most and shows you a demo of the fix before you choose anything." />
+</Base>

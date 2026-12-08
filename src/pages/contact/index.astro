@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import AuditFormSection from '../../components/AuditFormSection.astro';
+import Icon from '../../components/Icon.astro';
+import { org, socials } from '../../data/site.js';
+
+const crumbs = [{ name: 'Contact', path: '/contact/' }];
+---
+<Base
+  title="Contact Apex Digital SA | WhatsApp, phone and email, Durban"
+  description="Contact Apex Digital SA in Durban: WhatsApp or call +27 69 522 4226, email info@apexdigitalsa.com, or request a free Growth Audit and website demo online."
+  pageType="ContactPage"
+  breadcrumbs={crumbs}
+>
+  <PageHero
+    title="Contact Apex Digital SA"
+    lede={`The quickest way to reach Apex Digital SA is WhatsApp on ${org.phoneDisplay}. You can also call, email ${org.email}, or use the chat on this page, which answers instantly at any hour. Messages and forms get a reply from us as soon as we can. We are based in Durban and work with businesses across South Africa.`}
+    crumbs={crumbs}
+    primary="Request a free audit"
+  >
+    <ul class="contact-methods">
+      <li><a href={org.whatsappHref} target="_blank" rel="noopener"><Icon name="WhatsApp" size={22} /><span>WhatsApp<small>{org.phoneDisplay}</small></span></a></li>
+      <li><a href={org.phoneHref}><Icon name="phone" size={22} /><span>Call<small>{org.phoneDisplay}</small></span></a></li>
+      <li><a href={`mailto:${org.email}`}><Icon name="mail" size={22} /><span>Email<small>{org.email}</small></span></a></li>
+      <li><a href={org.gbpShare} target="_blank" rel="noopener"><Icon name="pin" size={22} /><span>Google<small>Durban, serving South Africa</small></span></a></li>
+    </ul>
+    <ul class="contact-socials">
+      {socials.map((s) => (
+        <li><a href={s.href} target="_blank" rel="noopener" class="nav-social-btn" aria-label={`Apex Digital SA on ${s.name}`}><Icon name={s.name} size={18} /></a></li>
+      ))}
+    </ul>
+  </PageHero>
+
+  <section class="page-section">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">After you reach out</span>
+        <h2 class="section-title">What happens when you contact us?</h2>
+        <p class="answer">You speak to the person who will look after your account, not a call centre. There is no sales script and no obligation.</p>
+      </div>
+      <ol class="timeline-steps">
+        <li><span class="step-label">First reply</span><h3>We ask about your business</h3><p>What you sell, who your best customers are, where they come from today and what you have tried before. If you sent a website or social link, we will already have looked at it.</p></li>
+        <li><span class="step-label">Next</span><h3>Your free audit and demo</h3><p>We check the seven areas where clients slip away and build a website demo that shows the fix, so you can judge the work before deciding anything.</p></li>
+        <li><span class="step-label">Your call</span><h3>A plan and a quote</h3><p>If you want to go ahead, we recommend where to start and quote it in writing. If not, the audit and demo are yours to keep.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="page-section alt">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">Company details</span>
+        <h2 class="section-title">Who are you dealing with?</h2>
+      </div>
+      <dl class="facts-list">
+        <div><dt>Registered name</dt><dd>{org.legalName}</dd></div>
+        <div><dt>CIPC registration</dt><dd>{org.registration}</dd></div>
+        <div><dt>Founder and Information Officer</dt><dd>{org.founder}</dd></div>
+        <div><dt>Based in</dt><dd>Durban, KwaZulu-Natal, working with businesses across South Africa.</dd></div>
+        <div><dt>Email</dt><dd><a href={`mailto:${org.email}`}>{org.email}</a></dd></div>
+        <div><dt>Phone and WhatsApp</dt><dd><a href={org.phoneHref}>{org.phoneDisplay}</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <AuditFormSection id="contact-form" title="Or send us a message" body="Tell us about your business and what you need. If you would like the free Growth Audit and website demo, include your website or social page." />
+</Base>

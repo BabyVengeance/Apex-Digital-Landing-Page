@@ -1,0 +1,115 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { industries, projects, SITE_URL } from '../../data/site.js';
+import { industryContent } from '../../data/industryContent.js';
+
+const crumbs = [{ name: 'Who we help', path: '/industries/' }];
+const stages = industries.filter((i) => i.kind === 'stage');
+const sectors = industries.filter((i) => i.kind === 'sector');
+const countFor = (slug) => projects.filter((p) => p.industries?.includes(slug)).length;
+// Hub summaries are written for this page only, so the hub does not repeat its child pages.
+const summary = {
+  'solo-businesses': 'Consultants, coaches, tutors, photographers and freelancers: a website and replies that win clients while you work.',
+  'small-businesses': 'Shops, workshops, practices and service companies with a few staff: one team instead of four suppliers.',
+  'growing-businesses': 'Several branches or regions: a page and profile per branch, enquiries routed to the right team, one brand.',
+  'medical-practices': 'Procedure pages, consultation booking and patient reviews, written within POPIA and HPCSA limits.',
+  'ecommerce-brands': 'Shopify stores, product customisers, shipping integrations and content that leads to a sale.',
+  'logistics-and-b2b': 'Route and service pages, quote forms that ask the right questions, and enquiries sent to the right person.',
+  'non-profits': 'Programme pages, galleries, simple donation paths and a website that no longer depends on one volunteer.',
+  automotive: 'Workshops, panel beaters, dealers and customisers: galleries of your work, quotes with photos and bookings online.',
+  'law-firms': 'Practice-area pages in plain language and intake that reaches the right attorney, within LPC marketing rules.',
+  'professional-services': 'Accountants, advisers and consultants: pages that explain how you work, LinkedIn and follow-up that converts.',
+  'trades-and-home-services': 'Plumbers, electricians, gas, solar and pest control: Map Pack visibility and replies while you are on site.',
+  property: 'Estate agents and brokerages: listings presented properly, viewing requests answered at once, your own leads.',
+  'beauty-and-wellness': 'Salons, spas, therapists and practitioners: booking in one tap, reminders and a review after every visit.',
+};
+const otherSectors = [
+  'restaurants, cafes and hospitality', 'retail shops and franchises', 'schools, tutors and training providers', 'gyms, studios and sports clubs',
+  'construction and engineering firms', 'manufacturers and wholesalers', 'transport and courier companies', 'funeral services',
+  'churches and community organisations', 'events, photography and creative studios', 'tourism and guest houses', 'pharmacies and health shops',
+];
+const faqs = [
+  { q: 'Do you only work with the industries listed here?', a: 'No. These are the sectors we have written guides for, not a limit. If customers search for you, message you or compare you with competitors online, the same leaks apply and we can help.' },
+  { q: 'Do you work with one-person and very small businesses?', a: 'Yes. Many of the businesses we work with are run by one person or a small team. We start with the few fixes that bring in the most enquiries and grow from there.' },
+  { q: 'Do you work with larger companies?', a: 'Yes. Businesses with several branches or regions need consistent branding, a page and Google profile per branch and enquiries routed to the right team, which we set up and run.' },
+];
+---
+<Base
+  title="Who we help | Websites and marketing for South African businesses | Apex Digital SA"
+  description="Apex Digital SA works with South African businesses of every size and most sectors: solo operators, small local businesses and growing companies, from law firms and trades to clinics and stores."
+  pageType="CollectionPage"
+  breadcrumbs={crumbs}
+  faqs={faqs}
+  itemList={industries.map((i) => ({ name: i.name, url: `${SITE_URL}/industries/${i.slug}/` }))}
+>
+  <PageHero
+    title="Who we help"
+    lede="Apex Digital SA works with South African businesses of every size that win customers online: solo operators, small local businesses and growing companies with several branches, across almost every sector. Below are the business stages and sectors we know best, with the leaks we look for in each. If yours is not listed, we can still help."
+    crumbs={crumbs}
+    wf="sectors"
+    secondary={{ label: 'Not listed? Ask us', href: '#not-listed' }}
+  />
+
+  <section class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">By size</span>
+        <h2 class="section-title">Where is your business right now?</h2>
+      </div>
+      <div class="card-row" style={`--cols: ${stages.length}`}>
+        {stages.map((i) => (
+          <a href={`/industries/${i.slug}/`}>
+            <canvas data-wf={industryContent[i.slug].wireframe} aria-hidden="true"></canvas>
+            <h3 class="card-row-title">{i.name}</h3>
+            <p>{summary[i.slug]}</p>
+            <span class="card-link">See how we help <Icon name="arrow" size={14} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">By sector</span>
+        <h2 class="section-title">Which sectors do we know best?</h2>
+      </div>
+      <div class="card-row" style="--cols: 2">
+        {sectors.map((i) => {
+          const n = countFor(i.slug);
+          return (
+            <a href={`/industries/${i.slug}/`}>
+              <canvas data-wf={industryContent[i.slug].wireframe} aria-hidden="true"></canvas>
+              <h3 class="card-row-title">{i.name}</h3>
+              <p>{summary[i.slug]}</p>
+              {n > 0 && <p class="article-meta">{n} {n === 1 ? 'client website' : 'client websites'} in this sector</p>}
+              <span class="card-link">See how we help <Icon name="arrow" size={14} /></span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" id="not-listed">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">Not listed?</span>
+        <h2 class="section-title">Can you help a business like mine?</h2>
+        <p class="answer">Almost certainly. If customers search for you, message you or compare you online, the same leaks apply: a slow reply, a thin Google profile, few reviews or a website that does not say clearly what you do.</p>
+      </div>
+      <div class="prose">
+        <p>Other businesses we can help include {otherSectors.slice(0, -1).join(', ')} and {otherSectors[otherSectors.length - 1]}.</p>
+        <p>The free <a href="/growth-audit/" class="text-champagne">Growth Audit</a> checks the same seven areas for any business, whatever it does, and comes with a free website demo built around yours. Tell us what you do and we will tell you honestly whether we can help.</p>
+      </div>
+    </div>
+  </section>
+
+  <FaqBlock faqs={faqs} title="Who we help: common questions" />
+  <CtaBand title="Tell us what your business does" body="Whatever your industry and size, the free Growth Audit shows where your clients are going and comes with a website demo built around your business." />
+</Base>

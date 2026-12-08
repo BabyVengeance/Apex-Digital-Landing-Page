@@ -1,0 +1,56 @@
+---
+// The site-wide request form. Same FormSubmit endpoint, honeypot, POPIA consent and handler (handleModalSubmit in app.js) as before.
+import GrowthField from './GrowthField.astro';
+---
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-content border-beam-card">
+    <button type="button" class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <h2 class="modal-title" id="modal-title">Get your free <span class="text-champagne-gradient">Growth Audit and website demo</span></h2>
+    <p class="modal-subtitle">
+      Tell us where to find your business. We look at your whole online presence, show you where clients are slipping away,
+      and build you a free website demo of the fix.
+    </p>
+
+    <form id="modal-form" action="https://formsubmit.co/3f8adf40568f4e569056df89472d0b74" method="POST" onsubmit="handleModalSubmit(event)">
+      <input type="hidden" name="_subject" value="Free Growth Audit + Website Demo Request - Apex Digital SA">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <div class="hp-wrap" aria-hidden="true">
+        <input type="text" name="_apex_honey" class="hp-shield" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+
+      <div class="form-group modal-field">
+        <label class="form-label" for="modal-name">Your name</label>
+        <input type="text" id="modal-name" name="name" class="form-input" autocomplete="name" required>
+      </div>
+      <div class="form-group modal-field">
+        <label class="form-label" for="modal-phone">WhatsApp or phone number</label>
+        <input type="tel" id="modal-phone" name="phone" class="form-input" placeholder="e.g. 082 123 4567" autocomplete="tel" required>
+      </div>
+      <div class="form-group modal-field">
+        <label class="form-label" for="modal-email">Email address</label>
+        <input type="email" id="modal-email" name="email" class="form-input" autocomplete="email" required>
+      </div>
+      <div class="form-group modal-field">
+        <label class="form-label" for="modal-link">Your website or social page (optional)</label>
+        <input type="text" id="modal-link" name="business_link" class="form-input" placeholder="e.g. yourbusiness.co.za or @yourbusiness">
+      </div>
+      <GrowthField id="modal-growth" />
+
+      <div class="form-group form-popia-group modal-field">
+        <label class="form-checkbox-label" for="modal-popia-consent">
+          <input type="checkbox" name="popia_consent" id="modal-popia-consent" required class="form-checkbox">
+          <span class="checkbox-custom"></span>
+          <span class="checkbox-text">I agree that Apex Digital SA may use these details to prepare my audit and contact me about it, as set out in the <a href="/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>.</span>
+        </label>
+      </div>
+
+      <button type="submit" id="modal-submit-btn" class="btn-champagne modal-submit">Send my request</button>
+      <p class="form-popia-note modal-note">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>We use your details only for this request. We never sell or share them.</span>
+      </p>
+      <div id="modal-form-status" class="form-status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</div>

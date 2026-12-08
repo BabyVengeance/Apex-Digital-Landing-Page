@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { org, projects, proofLine, socials } from '../../data/site.js';
+
+const crumbs = [{ name: 'About', path: '/about/' }];
+---
+<Base
+  title="About Apex Digital SA | Durban growth partner, founded by Rohan Ramlall"
+  description="Apex Digital SA is a Durban growth partner founded by Rohan Ramlall. We find where South African businesses lose clients online, fix it and run it every month."
+  pageType="AboutPage"
+  breadcrumbs={crumbs}
+>
+  <PageHero
+    title="About Apex Digital SA"
+    lede={`Apex Digital SA is a growth partner based in Durban, founded by ${org.founder}. We work with South African businesses that are good at what they do but lose clients online: to slow replies, missing reviews, a weak website or a Google profile nobody can find. We find those leaks, fix them, and keep everything running every month.`}
+    crumbs={crumbs}
+    wf="peak"
+    secondary={{ label: 'See our work', href: '/work/' }}
+  />
+
+  <section class="page-section">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">Why we exist</span>
+        <h2 class="section-title">You run the business. We bring the clients.</h2>
+      </div>
+      <div class="prose">
+        <p>Most small and medium businesses in South Africa do not lack customers who want what they sell. They lose them on the way in. An enquiry sits unanswered overnight. A competitor has forty more Google reviews. The website does not work on a phone. Each leak is small, and together they cost a business a large share of the people who were ready to buy.</p>
+        <p>Fixing that usually means a web designer, an SEO agency, a social media manager and someone to set up automation, none of whom talk to each other. Apex Digital SA does it as one team, with one plan and one point of contact.</p>
+        <p>{proofLine}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section alt" id="rohan-ramlall">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">Founder</span>
+        <h2 class="section-title">{org.founder}</h2>
+      </div>
+      <div class="prose">
+        <p>{org.founder} founded Apex Digital SA in Durban and leads every client relationship personally. He builds the websites, systems and automations himself, which is why the work on <a href="/work/">our work page</a> covers everything from a surgeon's practice website to an international online store.</p>
+        <p>You can follow the work on <a href={socials[0].href} target="_blank" rel="noopener">LinkedIn</a> and <a href={socials[1].href} target="_blank" rel="noopener">Instagram</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">How we work</span>
+        <h2 class="section-title">What you can expect from us</h2>
+      </div>
+      <ul class="split-list">
+        <li><h3>Honest audits</h3><p>If your website is fine and the problem is elsewhere, we tell you. If we are not the right fit, we say so.</p></li>
+        <li><h3>Plain English</h3><p>No jargon in our reports or our quotes. You should always know what we did and why.</p></li>
+        <li><h3>Real proof only</h3><p>We never invent reviews, results or statistics, for us or for our clients.</p></li>
+        <li><h3>POPIA from the start</h3><p>Every form, chat and automation we build asks only for what it needs and explains why.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section alt">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">Company details</span>
+        <h2 class="section-title">Who we are, officially</h2>
+      </div>
+      <dl class="facts-list">
+        <div><dt>Registered name</dt><dd>{org.legalName}</dd></div>
+        <div><dt>Registration number</dt><dd>{org.registration}</dd></div>
+        <div><dt>Based in</dt><dd>{org.city}, {org.region}</dd></div>
+        <div><dt>Serving</dt><dd>Durban, KwaZulu-Natal and businesses across South Africa</dd></div>
+        <div><dt>Email</dt><dd><a href={`mailto:${org.email}`}>{org.email}</a></dd></div>
+        <div><dt>Phone and WhatsApp</dt><dd><a href={org.phoneHref}>{org.phoneDisplay}</a></dd></div>
+        <div><dt>Live client websites</dt><dd>{projects.length}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

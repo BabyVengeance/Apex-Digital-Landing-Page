@@ -1,0 +1,67 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { org } from '../../data/site.js';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('insights');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const all = await getCollection('insights');
+const related = d.related.map((id) => all.find((p) => p.id === id)).filter(Boolean);
+const fmt = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const crumbs = [{ name: 'Insights', path: '/insights/' }, { name: d.title, path: `/insights/${post.id}/` }];
+---
+<Base
+  title={d.metaTitle}
+  description={d.description}
+  breadcrumbs={crumbs}
+  article={{ published: d.published, updated: d.updated }}
+>
+  <PageHero title={d.title} lede={d.answer} crumbs={crumbs} wf={d.wireframe} primary="">
+    <p class="article-meta">
+      By <a href="/about/#rohan-ramlall" class="text-link-plain">{org.founder}</a>, founder of Apex Digital SA.
+      Published <time datetime={d.published}>{fmt(d.published)}</time>{d.updated && <>, updated <time datetime={d.updated}>{fmt(d.updated)}</time></>}.
+    </p>
+  </PageHero>
+
+  <section class="page-section">
+    <div class="container">
+      <article class="prose">
+        <Content />
+        {d.sources.length > 0 && (
+          <>
+            <h2>Sources</h2>
+            <ul class="sources">
+              {d.sources.map((s) => (<li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a></li>))}
+            </ul>
+          </>
+        )}
+      </article>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="page-section alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Keep reading</span>
+          <h2 class="section-title">Related insights</h2>
+        </div>
+        <ul class="article-list">
+          {related.map((p) => (
+            <li><a href={`/insights/${p.id}/`}><div><h3>{p.data.title}</h3></div><time datetime={p.data.published}>{fmt(p.data.published)}</time></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <CtaBand title="Want this checked for your business?" body="The free Growth Audit applies everything in our guides to your own website, Google profile, reviews and enquiries, and comes with a free website demo." />
+</Base>

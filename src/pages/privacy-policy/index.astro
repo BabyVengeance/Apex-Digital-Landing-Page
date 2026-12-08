@@ -1,0 +1,55 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { org } from '../../data/site.js';
+---
+<LegalPage
+  title="Privacy policy"
+  metaTitle="Privacy policy | Apex Digital SA"
+  description="How Apex Digital SA collects, uses and protects the personal information you share through this website, in line with South Africa's POPIA."
+  summary="We collect only what we need to reply to you, prepare your free audit and demo, and deliver the work you ask for, in line with South Africa's Protection of Personal Information Act (POPIA). We never sell, rent or trade your details."
+  path="/privacy-policy/"
+  updated="7 December 2026"
+>
+  <h2>Who we are</h2>
+  <p>This website, apexdigitalsa.com, is run by {org.legalName} (registration number {org.registration}), a growth partner based in Durban, KwaZulu-Natal, South Africa. We are the responsible party for the personal information collected through it.</p>
+  <p>Our Information Officer is {org.founder}. You can reach them at <a href={`mailto:${org.email}`}>{org.email}</a> or on {org.phoneDisplay}.</p>
+
+  <h2>What information do we collect?</h2>
+  <ul>
+    <li><strong>What you send us.</strong> Your name, phone or WhatsApp number, email address, business website or social link, the optional "biggest growth blocker" answer and any message, when you use our audit request forms, the chat on this site, email or WhatsApp.</li>
+    <li><strong>Security logs.</strong> Basic connection data, such as IP address and browser type, processed automatically by our hosting provider to block spam and attacks.</li>
+  </ul>
+  <p>We do not ask for, and you should not send us, special personal information such as health details through this website.</p>
+
+  <h2>How do we use it?</h2>
+  <ul>
+    <li>To reply to your enquiry and prepare your free Growth Audit and website demo.</li>
+    <li>To quote, deliver and support the work you ask us to do.</li>
+    <li>To send invoices and project updates and keep the records the law requires.</li>
+    <li>To keep this website secure and stop spam.</li>
+  </ul>
+  <p>We do not add you to a marketing list because you made an enquiry. If we ever send marketing, we will only do so with your consent or, for existing clients, about similar services with a way to opt out in every message, as POPIA section 69 requires.</p>
+
+  <h2>Which outside services handle your information?</h2>
+  <table>
+    <thead><tr><th>Service</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Cloudflare</td><td>Hosts this website over HTTPS, protects it from attacks and counts visits without tracking cookies.</td></tr>
+      <tr><td>FormSubmit</td><td>Delivers audit request form submissions to our inbox.</td></tr>
+      <tr><td>Typebot</td><td>Runs the chat on this website and passes your answers to us so we can follow up.</td></tr>
+      <tr><td>Google (Workspace and Fonts)</td><td>Handles our email and records of enquiries, and serves the fonts this website uses.</td></tr>
+    </tbody>
+  </table>
+  <p>If you become a client, the specialists who help us deliver your project, such as advertising or content work, may receive the information they need for that work. They act on our instructions under a written agreement that requires them to keep it confidential and secure, as POPIA requires of operators.</p>
+  <p>Some of these providers process information outside South Africa. We use them because they apply security and data protection standards comparable to POPIA. Payments for our work are made by EFT or through a South African payment gateway; card details never pass through this website.</p>
+
+  <h2>How do we keep it safe, and for how long?</h2>
+  <p>This website runs over encrypted HTTPS with security headers and spam protection, and access to enquiry records is limited to our team. We keep enquiry details only as long as needed to follow up or complete your project, and keep invoices and agreements for as long as South African tax and company law requires.</p>
+
+  <h2>What are your rights?</h2>
+  <p>You can ask us at any time what personal information we hold about you, ask us to correct it, or ask us to delete it, except records we must keep by law. Email <a href={`mailto:${org.email}`}>{org.email}</a> or WhatsApp {org.phoneDisplay}. You can also object to us using your information for marketing at any time.</p>
+  <p>If you are unhappy with how we have handled your information, please tell us first so we can put it right. You may also complain to the Information Regulator of South Africa at <a href="https://inforegulator.org.za/" target="_blank" rel="noopener noreferrer">inforegulator.org.za</a>.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If we change how we handle personal information, we will update this page and the date at the top before the change takes effect.</p>
+</LegalPage>

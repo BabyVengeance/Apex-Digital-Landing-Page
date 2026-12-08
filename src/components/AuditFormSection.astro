@@ -1,0 +1,26 @@
+---
+import IntakeForm from './IntakeForm.astro';
+import { org } from '../data/site.js';
+interface Props { title?: string; body?: string; id?: string }
+const {
+  id = 'audit-form',
+  title = 'Request your free Growth Audit',
+  body = 'Tell us about your business. We check your online presence, show you what is costing you enquiries and build a free website demo of the fix. No cost and no obligation.',
+} = Astro.props;
+---
+<section class="strategy-section lattice-backdrop" id={id}>
+  <div class="container">
+    <div class="strategy-card border-beam-card">
+      <div class="section-header">
+        <span class="section-tag">Free Growth Audit</span>
+        <h2 class="section-title">{title}</h2>
+        <p class="section-subtitle">{body}</p>
+      </div>
+      <IntakeForm />
+      <p class="strategy-alt">
+        Prefer to talk? WhatsApp <a href={org.whatsappHref} target="_blank" rel="noopener">{org.phoneDisplay}</a>
+        or email <a href={`mailto:${org.email}`}>{org.email}</a>.
+      </p>
+    </div>
+  </div>
+</section>

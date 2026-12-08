@@ -1,0 +1,71 @@
+<!-- Typebot Speed-to-Lead bubble: no prices, POPIA notice inside the flow, leads go to Leads_Inbound -->
+<button type="button" id="chat-launcher-label" class="chat-launcher-label" hidden>
+  <span class="chat-launcher-label-long">Chat with us about your business</span>
+  <span class="chat-launcher-label-short">Chat with us</span>
+</button>
+<button type="button" id="chat-close-btn" class="chat-close-btn" hidden aria-label="Close chat">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+<script is:inline type="module">
+  import Typebot from "https://cdn.jsdelivr.net/npm/@typebot.io/js@0.10.11/dist/web.js";
+  // Show the bubble only after the intro loader finishes (homepage only).
+  const loader = document.getElementById("cinematic-loader");
+  const loaderDone = () => !loader || loader.classList.contains("loaded");
+  await new Promise((resolve) => {
+    if (loaderDone()) return resolve();
+    const observer = new MutationObserver(() => loaderDone() && (observer.disconnect(), resolve()));
+    observer.observe(loader, { attributes: true, attributeFilter: ["class"] });
+    setTimeout(resolve, 6000);
+  });
+
+  const label = document.getElementById("chat-launcher-label");
+  const closeButton = document.getElementById("chat-close-btn");
+  let chatOpen = false;
+  // The chat panel lives in Typebot's shadow DOM, so the X is a page element pinned to its top-right corner.
+  const placeCloseButton = () => {
+    const panel = document.querySelector("typebot-bubble")?.shadowRoot?.querySelector("[part=\"bot\"]");
+    const rect = panel?.getBoundingClientRect();
+    if (!rect || rect.width === 0) return;
+    closeButton.style.top = `${Math.max(6, rect.top - 22)}px`;
+    closeButton.style.right = `${Math.max(6, window.innerWidth - rect.right - 14)}px`;
+  };
+  const setOpen = (open) => {
+    chatOpen = open;
+    document.body.classList.toggle("chat-open", open);
+    closeButton.hidden = !open;
+    if (!open) return;
+    const until = performance.now() + 1000;
+    const follow = () => { placeCloseButton(); if (chatOpen && performance.now() < until) requestAnimationFrame(follow); };
+    requestAnimationFrame(follow);
+  };
+  window.addEventListener("resize", () => chatOpen && placeCloseButton());
+
+  Typebot.initBubble({
+    typebot: "apex-speed-to-lead",
+    apiHost: "https://typebot.co",
+    theme: {
+      button: { backgroundColor: "#DFC38A", customIconSrc: new URL("/assets/images/chat-launcher-ad.png", location.origin).href, size: "medium" },
+      chatWindow: { backgroundColor: "#FFFFFF" },
+    },
+    onOpen: () => setOpen(true),
+    onClose: () => setOpen(false),
+  });
+
+  label.hidden = false;
+  label.addEventListener("click", () => Typebot.open());
+  closeButton.addEventListener("click", () => Typebot.close());
+  if (window.matchMedia("(max-width: 640px)").matches) {
+    setTimeout(() => label.classList.add("is-collapsed"), 6000);
+  }
+
+  const bubble = document.querySelector("typebot-bubble");
+  document.addEventListener("pointerdown", (event) => {
+    if (!chatOpen) return;
+    const path = event.composedPath();
+    if (path.includes(bubble) || path.includes(label) || path.includes(closeButton)) return;
+    Typebot.close();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (chatOpen && event.key === "Escape") Typebot.close();
+  });
+</script>

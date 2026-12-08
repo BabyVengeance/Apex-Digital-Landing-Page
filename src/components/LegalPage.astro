@@ -1,0 +1,29 @@
+---
+// Shared frame for the policy pages: one H1, a plain summary, the review status and links to the other policies.
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+interface Props { title: string; metaTitle: string; description: string; summary: string; path: string; updated: string }
+const { title, metaTitle, description, summary, path, updated } = Astro.props;
+const policies = [
+  { name: 'Privacy policy', path: '/privacy-policy/' },
+  { name: 'Terms of service', path: '/terms-of-service/' },
+  { name: 'Cookie policy', path: '/cookie-policy/' },
+];
+const crumbs = [{ name: title, path }];
+---
+<Base title={metaTitle} description={description} breadcrumbs={crumbs}>
+  <PageHero title={title} lede={summary} crumbs={crumbs} primary="">
+    <p class="article-meta">Last updated {updated}. Draft for legal review.</p>
+  </PageHero>
+  <section class="page-section">
+    <div class="container">
+      <article class="prose legal-prose">
+        <slot />
+        <h2>Other policies</h2>
+        <ul>
+          {policies.filter((p) => p.path !== path).map((p) => (<li><a href={p.path}>{p.name}</a></li>))}
+        </ul>
+      </article>
+    </div>
+  </section>
+</Base>

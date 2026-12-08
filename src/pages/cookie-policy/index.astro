@@ -1,0 +1,36 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { org } from '../../data/site.js';
+---
+<LegalPage
+  title="Cookie policy"
+  metaTitle="Cookie policy | Apex Digital SA"
+  description="Apex Digital SA does not use advertising trackers or tracking cookies. Here is what this website stores in your browser and why."
+  summary="This website does not use advertising trackers, tracking pixels or remarketing cookies. It stores only what it needs to work: your light or dark theme choice, your place in the chat, and cached files so pages load faster."
+  path="/cookie-policy/"
+  updated="7 December 2026"
+>
+  <h2>Do we use tracking cookies?</h2>
+  <p>No. apexdigitalsa.com does not use Google Analytics cookies, the Meta Pixel, the LinkedIn Insight Tag or any cross-site remarketing cookies. Visit counts come from Cloudflare Web Analytics, which does not set cookies or follow you across other websites.</p>
+
+  <h2>What does this website store in your browser?</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Type</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>apex_theme</td><td>Local storage</td><td>Remembers whether you chose the light or dark theme.</td></tr>
+      <tr><td>Chat state (Typebot)</td><td>Local or session storage</td><td>Keeps your place in the chat during your visit.</td></tr>
+      <tr><td>Site cache</td><td>Service worker cache</td><td>Keeps stylesheets, scripts and logos on your device so repeat visits load faster.</td></tr>
+      <tr><td>Fonts (Google Fonts)</td><td>Request to Google</td><td>Loads the fonts this website uses. Google receives your IP address to serve them.</td></tr>
+    </tbody>
+  </table>
+  <p>All of these are needed for the website to work as you expect, so they run without a consent banner. If we ever add analytics or marketing cookies that are not essential, we will ask for your consent first and update this page.</p>
+
+  <h2>What about links to other websites?</h2>
+  <p>When you follow a link to WhatsApp, LinkedIn, Instagram, Facebook, TikTok, Google or a client website in our portfolio, that website applies its own cookie and privacy rules.</p>
+
+  <h2>How do you clear what is stored?</h2>
+  <p>You can clear cookies, site data and cached files at any time in your browser's privacy or site data settings. Every page on this website still works afterwards.</p>
+
+  <h2>Questions</h2>
+  <p>Email <a href={`mailto:${org.email}`}>{org.email}</a> or read our <a href="/privacy-policy/">privacy policy</a>.</p>
+</LegalPage>

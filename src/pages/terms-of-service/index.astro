@@ -1,0 +1,41 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { org } from '../../data/site.js';
+---
+<LegalPage
+  title="Terms of service"
+  metaTitle="Terms of service | Apex Digital SA"
+  description="The terms for using apexdigitalsa.com and working with Apex Digital SA: written quotes, hosting and handover, no guaranteed results, and South African law."
+  summary="These terms cover how this website may be used and the ground rules for working with us: every project is quoted in writing, we host the infrastructure we build for you and hand it over on request, and we never promise results we cannot control."
+  path="/terms-of-service/"
+  updated="7 December 2026"
+>
+  <h2>About us</h2>
+  <p>By using apexdigitalsa.com or asking us to do work for you, you agree to these terms. This website is owned and run by {org.legalName} (registration number {org.registration}), based in Durban, KwaZulu-Natal, South Africa.</p>
+
+  <h2>Quotes and written agreements</h2>
+  <p>We do not publish prices on this website. Every project and every Growth Engine level is quoted after a free Growth Audit. Scope, deliverables, timelines, payment terms and any third-party costs are confirmed in writing before work starts, and that written agreement takes precedence over anything on this website.</p>
+  <p>The free Growth Audit and website demo carry no obligation to buy anything.</p>
+
+  <h2>Who does the work</h2>
+  <p>Apex Digital SA may use vetted specialists and subcontractors to deliver parts of your project, for example advertising management or content production. They work to our standards and under confidentiality and data protection obligations, and Apex Digital SA stays responsible to you for all of the work.</p>
+
+  <h2>Hosting and handover</h2>
+  <p>Apex Digital SA hosts the websites and related infrastructure we build for clients. If you ask us to, we will pass that infrastructure on to you. The details of ownership and handover for your project are set out in your written agreement.</p>
+
+  <h2>Our content</h2>
+  <p>The Apex Digital SA name, logo, text and designs on this website belong to {org.legalName} and may not be copied or reused without permission. Open-source tools used in our builds remain under their own licences. Unless agreed otherwise in writing, we may show completed public websites in our portfolio and link to them.</p>
+
+  <h2>No guaranteed results</h2>
+  <p>Our Leak Finder, guides and audit findings are general guidance. We cannot guarantee specific enquiries, sales or search rankings, because results also depend on your market, prices, competition and how enquiries are handled once they arrive.</p>
+
+  <h2>Your content and use of this website</h2>
+  <p>Clients confirm that logos, photos, text, prices and credentials they give us to publish are accurate and that they own or are licensed to use them. Visitors may not try to break into, overload or send automated spam through this website.</p>
+
+  <h2>Third-party services and liability</h2>
+  <p>Websites depend on providers we do not control, such as domain registrars, hosting and DNS networks, email services, payment gateways and outside software. We are not responsible for outages or losses caused by them.</p>
+  <p>To the extent South African law allows, {org.legalName} is not liable for indirect or consequential losses, such as lost profits or business interruption, arising from use of this website or third-party services. Nothing in these terms limits rights you have under the Consumer Protection Act where it applies.</p>
+
+  <h2>Law and contact</h2>
+  <p>These terms are governed by the law of the Republic of South Africa, and disputes fall under the courts of KwaZulu-Natal. Questions about these terms: <a href={`mailto:${org.email}`}>{org.email}</a> or {org.phoneDisplay}.</p>
+</LegalPage>

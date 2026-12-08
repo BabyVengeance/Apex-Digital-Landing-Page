@@ -1,0 +1,20 @@
+---
+interface Props { id: string }
+const { id } = Astro.props;
+const options = [
+  'Not enough enquiries',
+  'Slow follow-up on enquiries',
+  'No online booking',
+  'Too few Google reviews',
+  'No website, or an outdated one',
+  'Not showing up on Google',
+  'Something else',
+];
+---
+<div class="form-group modal-field">
+  <label class="form-label" for={id}>What's holding growth back? (optional)</label>
+  <select id={id} name="growth_blocker" class="form-select">
+    <option value="">Choose one</option>
+    {options.map((o) => <option value={o}>{o}</option>)}
+  </select>
+</div>

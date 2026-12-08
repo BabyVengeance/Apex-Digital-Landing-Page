@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import AuditFormSection from '../../components/AuditFormSection.astro';
+import { auditAreas } from '../../data/site.js';
+
+const crumbs = [{ name: 'Free Growth Audit', path: '/growth-audit/' }];
+const faqs = [
+  { q: 'Is the Growth Audit really free?', a: 'Yes. The audit and the website demo cost nothing and you are under no obligation to work with us afterwards. We do it because it is the clearest way to show what we would change.' },
+  { q: 'What do I need to give you?', a: 'Your name, a way to reach you and where to find your business online: a website, Google listing or social page. If you have none of these, tell us what you do and where, and we start from there.' },
+  { q: 'How long does it take?', a: 'We contact you as soon as we can after your request to confirm the details, then take you through what we found and the website demo once both are ready.' },
+  { q: 'What happens after the audit?', a: 'You keep the findings either way. If you want us to fix what we found, we quote for it, usually as part of the Apex Growth Engine. If not, you can use the findings yourself.' },
+  { q: 'Do you need access to my accounts?', a: 'No. The audit uses what any customer can see. We only ask for access to your website or Google profile later, if you decide to work with us.' },
+];
+---
+<Base
+  title="Free Growth Audit and website demo | Apex Digital SA, Durban"
+  description="A free check of your website, Google profile, reviews, social media, booking, enquiry response and POPIA compliance, with a free website demo of the fix. From Apex Digital SA in Durban."
+  breadcrumbs={crumbs}
+  faqs={faqs}
+>
+  <PageHero
+    title="Free Growth Audit and website demo"
+    lede={`The Apex Growth Audit is a free check of your whole online presence, done the way a new customer would see it. We look at ${auditAreas.length} areas, from your website and Google profile to how fast enquiries get a reply, show you where clients are slipping away, and build you a free website demo of the fix. There is no cost and no obligation.`}
+    crumbs={crumbs}
+    wf="scan"
+    primary="Request my free audit"
+    secondary={{ label: 'See what we check', href: '#what-we-check' }}
+  />
+
+  <section class="page-section" id="what-we-check">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">What we check</span>
+        <h2 class="section-title">The {auditAreas.length} areas in every audit</h2>
+        <p class="answer">Each area is a place where a customer can give up and go to a competitor. We check them in the order a customer meets them.</p>
+      </div>
+      <ul class="split-list">
+        {auditAreas.map((a) => (<li><h3>{a.name}</h3><p>{a.check}</p></li>))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section alt">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">What you get</span>
+        <h2 class="section-title">What you receive</h2>
+      </div>
+      <ul class="split-list">
+        <li><h3>A plain-English summary</h3><p>Where your business is losing enquiries, in order of how much each leak is likely to cost you, without jargon.</p></li>
+        <li><h3>A free website demo</h3><p>A working demo of what your website could look like, built around your business, so you can see the difference before deciding anything.</p></li>
+        <li><h3>The first three fixes</h3><p>The changes that would bring you clients soonest. Some you can do yourself; we tell you which.</p></li>
+        <li><h3>A conversation, not a sales pitch</h3><p>We take you through it on a call or WhatsApp and answer your questions. If we are not the right fit, we say so.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <FaqBlock faqs={faqs} title="About the free audit" />
+  <AuditFormSection id="request" title="Request your free audit" />
+</Base>

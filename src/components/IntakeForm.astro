@@ -1,0 +1,62 @@
+---
+// The page-level audit request form. Same FormSubmit endpoint, honeypot and POPIA consent; handled by handleFormSubmit in app.js.
+// Use at most once per page (app.js looks it up by id).
+import GrowthField from './GrowthField.astro';
+import Icon from './Icon.astro';
+---
+<form id="intake-form" action="https://formsubmit.co/3f8adf40568f4e569056df89472d0b74" method="POST" onsubmit="handleFormSubmit(event)">
+  <input type="hidden" name="_subject" value="Free Growth Audit + Website Demo Request - Apex Digital SA">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_template" value="table">
+  <div class="hp-wrap" aria-hidden="true">
+    <input type="text" name="_apex_honey" class="hp-shield" tabindex="-1" autocomplete="off" aria-hidden="true">
+  </div>
+
+  <div class="form-grid">
+    <div class="form-group">
+      <label class="form-label" for="intake-name">Your name</label>
+      <input type="text" id="intake-name" name="name" class="form-input" autocomplete="name" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="intake-phone">WhatsApp or phone number</label>
+      <input type="tel" id="intake-phone" name="phone" class="form-input" placeholder="e.g. 082 123 4567" autocomplete="tel" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="intake-email">Email address</label>
+      <input type="email" id="intake-email" name="email" class="form-input" autocomplete="email" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="intake-business">Business name and website or social page</label>
+      <input type="text" id="intake-business" name="business_link" class="form-input" placeholder="e.g. Smith Plumbing, smithplumbing.co.za" required>
+    </div>
+    <div class="form-full">
+      <GrowthField id="intake-growth" />
+    </div>
+    <div class="form-group form-full">
+      <details class="form-optional-accordion">
+        <summary>Anything else we should know? (optional)</summary>
+        <div class="optional-textarea-wrapper">
+          <label class="sr-only" for="intake-message">Anything else we should know</label>
+          <textarea id="intake-message" name="message" class="form-textarea" placeholder="Your area, your best customers, what you have tried before..."></textarea>
+        </div>
+      </details>
+    </div>
+    <div class="form-group form-full form-popia-group">
+      <label class="form-checkbox-label" for="intake-popia-consent">
+        <input type="checkbox" name="popia_consent" id="intake-popia-consent" required class="form-checkbox">
+        <span class="checkbox-custom"></span>
+        <span class="checkbox-text">I agree that Apex Digital SA may use these details to prepare my audit and contact me about it, as set out in the <a href="/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>.</span>
+      </label>
+    </div>
+    <div class="form-full" style="margin-top: 8px;">
+      <button type="submit" id="intake-submit-btn" class="btn-champagne" style="width: 100%;">Send my audit request</button>
+      <p class="form-popia-note">
+        <Icon name="shield" size={12} />
+        <span>We use your details only for this request. We never sell or share them.</span>
+      </p>
+    </div>
+    <div class="form-full">
+      <div id="intake-form-status" class="form-status" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</form>

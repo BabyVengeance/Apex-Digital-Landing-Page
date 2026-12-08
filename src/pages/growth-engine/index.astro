@@ -1,0 +1,101 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { tiers } from '../../data/tiers.js';
+
+const crumbs = [{ name: 'Growth Engine', path: '/growth-engine/' }];
+const faqs = [
+  { q: 'What does every Growth Engine level include?', a: 'Every level includes your website, domain, hosting, security and upkeep, search basics and social media marketing. Velocity adds an AI assistant and an automation; Partner adds a custom marketing plan, a wider AI assistant and more automations.' },
+  { q: 'How much does the Growth Engine cost?', a: 'It depends on the level and on your business, so we do not publish prices. We quote after the free Growth Audit, once we know which leaks need fixing first.' },
+  { q: 'Who holds the website, domain and hosting?', a: 'Apex Digital SA hosts all of the infrastructure we build for you. If you ask, we pass it on to you.' },
+  { q: 'Are Google Ads and content creation included?', a: 'No. Both are quoted separately, because each needs its own budget and the right amount depends on your business. They work alongside any level, run by the same team.' },
+  { q: 'Can I change level later?', a: 'Yes. Many businesses start on Foundation and move up once the website and marketing are working. Tell us what has changed and we will look at it with you.' },
+  { q: 'What do I need to do each month?', a: 'Very little. Approve the content plan, send us photos or news when you have them, and tell us about changes to your business. We handle the rest.' },
+];
+---
+<Base
+  title="The Apex Growth Engine | Monthly website, marketing and automation | Apex Digital SA"
+  description="The Apex Growth Engine is a monthly growth partnership for South African businesses: website, hosting, search, social media, AI automation and reviews run by one team. Three levels; quoted after a free audit."
+  breadcrumbs={crumbs}
+  service={{ name: 'Apex Growth Engine', type: 'Monthly digital marketing and website management', description: 'A monthly partnership in which Apex Digital SA builds, hosts and runs a business\u2019s website, search visibility, social media, automation and reviews.' }}
+  faqs={faqs}
+>
+  <PageHero
+    title="The Apex Growth Engine"
+    lede="The Apex Growth Engine is how Apex Digital SA works with most clients: one monthly partnership that covers your website, hosting, Google visibility, social media, automation and reviews. We build what is missing, then run it every month, so you get a steady flow of enquiries without hiring a marketing team. Pricing depends on your business and is quoted after a free audit."
+    crumbs={crumbs}
+    wf="loop"
+    primary="Ask what it would cost"
+    secondary={{ label: 'Compare the levels', href: '#levels' }}
+  />
+
+  <section class="page-section lattice-backdrop" id="levels">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Three levels</span>
+        <h2 class="section-title">Pick how much we take off your plate</h2>
+        <p class="section-subtitle">Every level includes your website, hosting, upkeep and marketing. Higher levels add automation and more of our time.</p>
+      </div>
+      <div class="card-row tier-cards" style="--cols: 3">
+        {tiers.map((t) => (
+          <div class={t.id === 'velocity' ? 'is-featured' : ''}>
+            <span class="card-num">{t.tagline}</span>
+            <h3>{t.name}</h3>
+            <p>{t.forWho}</p>
+            <ul class="calc-deliverables-list">
+              {t.includes.map((i) => (<li><Icon name="check" size={14} /> <span>{i}</span></li>))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">Choosing a level</span>
+        <h2 class="section-title">Which level is right for my business?</h2>
+        <p class="answer">Start from the problem, not the package. The free Growth Audit tells us which one you have, and we recommend a level from there.</p>
+      </div>
+      <ul class="split-list">
+        <li><h3>People cannot find you, or do not trust what they find</h3><p>An outdated website, a Google profile with no photos, social pages that went quiet last year. Foundation fixes the shop window and keeps it current, which is often enough to start the phone ringing.</p></li>
+        <li><h3>Enquiries arrive, but too many go nowhere</h3><p>Messages answered the next day, quotes chased by hand, bookings only by phone. Velocity adds an assistant that replies at any hour and an automation that handles the follow-up, so fewer enquiries go cold.</p></li>
+        <li><h3>You want to grow, and you do not want to hire for it</h3><p>Several locations, several channels and a plan for the year. Partner gives you a marketing plan built around your targets and puts us to work as your digital department, first in our queue.</p></li>      </ul>
+    </div>
+  </section>
+
+  <section class="page-section alt">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">A month with us</span>
+        <h2 class="section-title">How a month runs</h2>
+        <p class="answer">You spend a few minutes approving things. We do the work, and you see what it brought in.</p>
+      </div>
+      <ol class="timeline-steps">
+        <li><span class="step-label">Start of the month</span><h3>Plan</h3><p>We agree the month's content and any website changes with you, based on what brought enquiries last month.</p></li>
+        <li><span class="step-label">During the month</span><h3>Run</h3><p>Content goes out, reviews are requested and answered, enquiries get an instant reply, and your changes are made.</p></li>
+        <li><span class="step-label">End of the month</span><h3>Report</h3><p>A short report in plain English: what we did, how people found you and how many got in touch.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">Your infrastructure</span>
+        <h2 class="section-title">Who looks after the technical side?</h2>
+      </div>
+      <div class="prose">
+        <p>Apex Digital SA hosts and manages all the infrastructure for your business: the website, the domain and the hosting, along with security, backups and updates. You never have to deal with a hosting company or a broken plugin.</p>
+        <p>If you ask for it, we pass it all over to you.</p>
+      </div>
+    </div>
+  </section>
+
+  <FaqBlock faqs={faqs} title="Growth Engine questions" />
+  <CtaBand title="Find out which level fits your business" body="Start with a free Growth Audit. We show you where enquiries are slipping away and which level would fix it, then quote you clearly." />
+</Base>

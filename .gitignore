@@ -89,3 +89,6 @@ coverage/
 context/
 APEX_AUDIT.md
 APEX_BULLETPROOF_ACTION_PLAN.md
+
+# Astro generated types
+.astro/

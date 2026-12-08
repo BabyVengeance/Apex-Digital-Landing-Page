@@ -1,0 +1,126 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { industries, projects, services } from '../../data/site.js';
+import { industryContent } from '../../data/industryContent.js';
+
+export function getStaticPaths() {
+  return industries.map((i) => ({ params: { slug: i.slug } }));
+}
+
+const { slug } = Astro.params;
+const industry = industries.find((i) => i.slug === slug);
+const c = industryContent[slug];
+const work = projects.filter((p) => p.industries?.includes(slug));
+const serviceName = (s) => services.find((x) => x.slug === s)?.short;
+const others = industries.filter((i) => i.slug !== slug);
+const crumbs = [{ name: 'Who we help', path: '/industries/' }, { name: industry.short, path: `/industries/${slug}/` }];
+const heroSecondary = work.length > 0 ? { label: 'See the work', href: '#work' } : { label: 'See what we would build', href: '#first-build' };
+---
+<Base
+  title={c.metaTitle}
+  description={c.metaDescription}
+  breadcrumbs={crumbs}
+  service={{ name: `Growth partner for ${industry.phrase}`, type: 'Digital marketing and website services', description: c.lede, audience: industry.name }}
+  faqs={c.faqs}
+>
+  <PageHero title={c.h1} lede={c.lede} crumbs={crumbs} wf={c.wireframe} secondary={heroSecondary} />
+
+  <section class="page-section">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">Where clients slip away</span>
+        <h2 class="section-title">What goes wrong online for {industry.phrase}?</h2>
+        <p class="answer">These are the leaks we look for first in a free Growth Audit for a business like yours.</p>
+      </div>
+      <ul class="split-list">
+        {c.where.map(([t, b]) => (<li><h3>{t}</h3><p>{b}</p></li>))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section alt">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">What we do</span>
+        <h2 class="section-title">How do we fix it?</h2>
+        <p class="answer">
+          One team handles all of it under the <a href="/growth-engine/" class="text-champagne">Apex Growth Engine</a>,
+          so nothing falls between suppliers.
+        </p>
+      </div>
+      <ul class="split-list">
+        {c.approach.map(([t, b, s]) => (
+          <li>
+            <h3>{t}</h3>
+            <p>{b}</p>
+            <a href={`/services/${s}/`} class="card-link">{serviceName(s)} <Icon name="arrow" size={14} /></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {work.length > 0 ? (
+    <section class="page-section" id="work">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Our work</span>
+          <h2 class="section-title">Who have we done this for?</h2>
+        </div>
+        <div class="card-row" style={`--cols: ${Math.min(work.length, 3)}`}>
+          {work.map((p) => (
+            <a href={p.url} target="_blank" rel="noopener noreferrer">
+              <h3>{p.name}</h3>
+              <p class="article-meta">{p.sector}</p>
+              <p>{p.built}</p>
+              <span class="card-link">Visit {p.domain} <Icon name="external" size={14} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section class="page-section" id="first-build">
+      <div class="container split">
+        <div class="split-aside">
+          <span class="section-tag">Where we would start</span>
+          <h2 class="section-title">What would we build first?</h2>
+          <p class="answer">After the free Growth Audit, these are usually the first fixes for a business like yours. You see a demo before you decide anything.</p>
+        </div>
+        <ul class="split-list">
+          {(c.firstBuild || []).map(([t, b]) => (<li><h3>{t}</h3><p>{b}</p></li>))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="page-section alt">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">Rules we work within</span>
+        <h2 class="section-title">What about compliance?</h2>
+      </div>
+      <div class="prose"><p>{c.compliance}</p></div>
+    </div>
+  </section>
+
+  <FaqBlock faqs={c.faqs} title={`${industry.short}: common questions`} />
+
+  <section class="page-section alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Who else we help</span>
+        <h2 class="section-title">Who else do we work with?</h2>
+      </div>
+      <ul class="related-links">
+        {others.map((i) => (<li><a href={`/industries/${i.slug}/`}>{i.name}</a></li>))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title={`A free audit for ${industry.phrase}`} body="We check where a business like yours loses enquiries online, then build you a free website demo so you can see the fix before spending anything." />
+</Base>

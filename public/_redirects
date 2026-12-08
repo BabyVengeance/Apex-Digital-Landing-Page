@@ -1,0 +1,16 @@
+# Apex Digital SA: Cloudflare Pages redirects. Every page now has a real URL, so only retired or shorthand paths redirect.
+/case-studies     /work/              301
+/case-studies/*   /work/              301
+/research         /insights/          301
+/research/*       /insights/          301
+/calculator       /growth-engine/     301
+/pricing          /growth-engine/     301
+/faq              /#faq               301
+/audit            /growth-audit/      301
+/free-audit       /growth-audit/      301
+/privacy          /privacy-policy/    301
+/popia            /privacy-policy/    301
+/terms            /terms-of-service/  301
+/cookies          /cookie-policy/     301
+/blog             /insights/          301
+/blog/*           /insights/          301

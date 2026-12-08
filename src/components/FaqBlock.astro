@@ -1,0 +1,26 @@
+---
+// Visible Q&A using the site's accordion (toggleFaq in app.js). Pass the same array to Base `faqs` for FAQPage schema.
+interface Props { faqs: { q: string; a: string }[]; idPrefix?: string; title?: string }
+const { faqs, idPrefix = 'faq', title = 'Questions people ask' } = Astro.props;
+---
+<section class="page-section" id={idPrefix}>
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Questions</span>
+      <h2 class="section-title">{title}</h2>
+    </div>
+    <div class="faq-grid" style="max-width: 900px;">
+      {faqs.map((f, i) => (
+        <div class="faq-item">
+          <h3 class="faq-heading">
+            <button type="button" class="faq-trigger" onclick="toggleFaq(event)" aria-expanded="false" aria-controls={`${idPrefix}-${i + 1}`}>
+              <span>{f.q}</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+          </h3>
+          <div class="faq-content" id={`${idPrefix}-${i + 1}`}><p>{f.a}</p></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { projects, org } from '../../data/site.js';
+
+const crumbs = [{ name: 'Working internationally', path: '/international/' }];
+const crossBorder = projects.filter((p) => ['Colour Correct', 'Compass Logistics', 'Althea Soul'].includes(p.name));
+const faqs = [
+  { q: 'Do you work with businesses outside South Africa?', a: 'Yes. We are based in Durban and work with clients remotely, by video call, WhatsApp and email. Everything we build is delivered online, so where you are makes little difference to the work.' },
+  { q: 'Can you build for customers in another country?', a: 'Yes. We have built a separate international online store for a South African cosmetics brand, with shipping set up so overseas orders run without manual logistics. We write and structure the site for the market you are selling to.' },
+  { q: 'How do quotes and payment work?', a: 'Every project is quoted in writing after a free Growth Audit. The currency and payment terms are set out in that quote before any work starts.' },
+  { q: 'What about privacy laws in my country?', a: 'We set up consent, privacy notices and cookie handling for the laws your customers fall under, such as POPIA in South Africa or GDPR in the EU and UK, and flag anything that needs your own attorney.' },
+];
+---
+<Base
+  title="Working with Apex Digital SA from outside South Africa | Remote growth partner"
+  description="Apex Digital SA works remotely with businesses outside South Africa and South African brands selling abroad: websites, international stores, search and ads, run from Durban."
+  breadcrumbs={crumbs}
+  faqs={faqs}
+>
+  <PageHero
+    title="Working with us from outside South Africa"
+    lede={`Apex Digital SA is based in Durban and works remotely with businesses outside South Africa, and with South African brands selling to other countries. Websites, online stores, search, ads and automation are all delivered online, so the work runs the same way wherever you are: a video call to start, a written quote, a private preview of everything we build, and a plain monthly report.`}
+    crumbs={crumbs}
+    wf="globe"
+    secondary={{ label: 'See our work', href: '/work/' }}
+  />
+
+  <section class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">How it runs</span>
+        <h2 class="section-title">How does working remotely with us run?</h2>
+      </div>
+      <ol class="timeline-steps">
+        <li><span class="step-label">Step 1</span><h3>A video call</h3><p>We learn how your business wins customers today and which market you want to reach, at a time that suits both time zones.</p></li>
+        <li><span class="step-label">Step 2</span><h3>Audit and written quote</h3><p>We check your website, search visibility, profiles and how enquiries are handled, then quote in writing for the fixes that matter most.</p></li>
+        <li><span class="step-label">Step 3</span><h3>Build on a private preview</h3><p>You review everything on a private link before it goes live, and comment from wherever you are.</p></li>
+        <li><span class="step-label">Step 4</span><h3>Run and report</h3><p>We keep it running and send a short monthly report: what we did, how people found you and how many got in touch.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="page-section alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Cross-border work</span>
+        <h2 class="section-title">What have we built for customers beyond South Africa?</h2>
+      </div>
+      <div class="card-row" style={`--cols: ${crossBorder.length}`}>
+        {crossBorder.map((p) => (
+          <a href={p.url} target="_blank" rel="noopener noreferrer">
+            <h3>{p.name}</h3>
+            <p class="article-meta">{p.sector}</p>
+            <p>{p.built}</p>
+            <span class="card-link">Visit {p.domain} <Icon name="external" size={14} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container split">
+      <div class="split-aside">
+        <span class="section-tag">Time zones</span>
+        <h2 class="section-title">What time zone do you work in?</h2>
+      </div>
+      <div class="prose">
+        <p>South Africa is on UTC+2 all year, with no daylight saving. That puts us in the same working day as most of Europe and close to the Gulf, and calls with the Americas are booked for a time that suits both sides.</p>
+        <p>Day-to-day questions go through WhatsApp or email at <a href={`mailto:${org.email}`} class="text-champagne">{org.email}</a>, so nothing waits for a meeting.</p>
+      </div>
+    </div>
+  </section>
+
+  <FaqBlock faqs={faqs} title="Working internationally: common questions" />
+  <CtaBand title="Tell us where your customers are" body="Ask for a free Growth Audit. We check how your business shows up in the market you want to reach, and build a free website demo of the fix." />
+</Base>

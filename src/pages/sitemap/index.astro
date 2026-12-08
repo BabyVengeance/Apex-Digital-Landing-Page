@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { services, industries } from '../../data/site.js';
+
+const posts = (await getCollection('insights')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const groups = [
+  { title: 'Main pages', links: [
+    { name: 'Home', path: '/' },
+    { name: 'Free Growth Audit', path: '/growth-audit/' },
+    { name: 'The Apex Growth Engine', path: '/growth-engine/' },
+    { name: 'Working internationally', path: '/international/' },
+    { name: 'Our work', path: '/work/' },
+    { name: 'About Apex Digital SA', path: '/about/' },
+    { name: 'Contact', path: '/contact/' },
+  ] },
+  { title: 'Services', links: [{ name: 'All services', path: '/services/' }, ...services.map((s) => ({ name: s.name, path: `/services/${s.slug}/` }))] },
+  { title: 'Who we help', links: [{ name: 'Who we help', path: '/industries/' }, ...industries.map((i) => ({ name: i.name, path: `/industries/${i.slug}/` }))] },
+  { title: 'Insights', links: [{ name: 'All insights', path: '/insights/' }, ...posts.map((p) => ({ name: p.data.title, path: `/insights/${p.id}/` }))] },
+  { title: 'Policies', links: [
+    { name: 'Privacy policy', path: '/privacy-policy/' },
+    { name: 'Terms of service', path: '/terms-of-service/' },
+    { name: 'Cookie policy', path: '/cookie-policy/' },
+  ] },
+];
+const crumbs = [{ name: 'Site map', path: '/sitemap/' }];
+---
+<Base
+  noindex
+  title="Site map | Every page on apexdigitalsa.com | Apex Digital SA"
+  description="Every page on the Apex Digital SA website: services, industries, insights, our work, the free Growth Audit and our policies."
+  breadcrumbs={crumbs}
+>
+  <PageHero title="Site map" lede="Every page on the Apex Digital SA website, grouped by what it covers." crumbs={crumbs} primary="" />
+  <section class="page-section">
+    <div class="container sitemap-groups">
+      {groups.map((g) => (
+        <div>
+          <h2>{g.title}</h2>
+          <ul>{g.links.map((l) => (<li><a href={l.path}>{l.name}</a></li>))}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

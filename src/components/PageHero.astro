@@ -1,0 +1,37 @@
+---
+// Inner-page hero: breadcrumbs, one H1, an answer-first lede and an optional wireframe object.
+import Icon from './Icon.astro';
+interface Props {
+  title: string;
+  lede: string;
+  crumbs?: { name: string; path: string }[];
+  wf?: string;
+  primary?: string;
+  secondary?: { label: string; href: string };
+}
+const { title, lede, crumbs = [], wf, primary = 'Get my free audit and demo', secondary } = Astro.props;
+---
+<section class={`page-hero${wf ? '' : ' no-figure'}`}>
+  <div class="container">
+    <div class="page-hero-copy">
+      {crumbs.length > 0 && (
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumbs">
+            <li><a href="/">Home</a></li>
+            {crumbs.map((c, i) => (
+              <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <h1>{title}</h1>
+      <p class="lede">{lede}</p>
+      <div class="hero-actions">
+        {primary && <button type="button" class="btn-champagne" onclick="openModal()">{primary} <Icon name="arrow" size={16} /></button>}
+        {secondary && <a href={secondary.href} class="btn-outline-luxury">{secondary.label}</a>}
+      </div>
+      <slot />
+    </div>
+    {wf && <canvas class="page-hero-wf" data-wf={wf} aria-hidden="true"></canvas>}
+  </div>
+</section>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'apex-cache-v38';
+const CACHE_NAME = 'apex-cache-v40';
 const ASSETS = [
   '/',
   '/styles.css',

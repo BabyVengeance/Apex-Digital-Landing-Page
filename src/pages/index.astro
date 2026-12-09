@@ -326,25 +326,38 @@ const steps = [
         <div class="section-header" style="margin-bottom: 28px;">
           <span class="section-tag">Leak Finder</span>
           <h2 class="section-title">Where is your business <span class="text-champagne-gradient">most likely leaking?</span></h2>
-          <p class="section-subtitle">Two questions. We will show you the three leaks we usually find first in businesses like yours. Nothing is sent anywhere until you ask for the audit.</p>
+          <p class="section-subtitle">Three quick picks. We show the three leaks we most often find in businesses like yours, and where we usually start. Nothing is sent anywhere until you ask for the audit.</p>
         </div>
 
         <form class="leak-finder-form" data-leak-finder>
+          <fieldset class="lf-group lf-group-stage">
+            <legend class="lf-legend"><span class="lf-step-num" aria-hidden="true">1</span> How big is your team?</legend>
+            <div class="lf-stage-grid" id="lf-stage"></div>
+          </fieldset>
           <fieldset class="lf-group">
-            <legend class="lf-legend">1. What kind of business do you run?</legend>
+            <legend class="lf-legend"><span class="lf-step-num" aria-hidden="true">2</span> What kind of business do you run?</legend>
             <div class="lf-options" id="lf-type"></div>
           </fieldset>
           <fieldset class="lf-group">
-            <legend class="lf-legend">2. What frustrates you most right now?</legend>
+            <legend class="lf-legend"><span class="lf-step-num" aria-hidden="true">3</span> What frustrates you most right now?</legend>
             <div class="lf-options" id="lf-pain"></div>
           </fieldset>
         </form>
 
+        <p class="lf-prompt" id="lf-prompt" aria-live="polite" hidden></p>
+
         <div class="lf-result" id="lf-result" aria-live="polite" hidden>
           <h3 class="lf-result-title" id="lf-result-title"></h3>
           <ol class="lf-result-list" id="lf-result-list"></ol>
+          <div class="lf-start" id="lf-start">
+            <span class="lf-start-label">Where we usually start</span>
+            <p id="lf-start-text"></p>
+          </div>
           <p class="lf-result-note">These are patterns from our own audits, not a diagnosis of your business. The free Growth Audit checks yours properly.</p>
-          <button type="button" class="btn-champagne" onclick="openModal()">Check my business for free <Icon name="arrow" size={14} /></button>
+          <div class="lf-result-actions">
+            <button type="button" class="btn-champagne" id="lf-audit-btn">Check my business for free <Icon name="arrow" size={14} /></button>
+            <a href="/industries/" class="btn-outline-luxury" id="lf-industry-link">See who we help</a>
+          </div>
         </div>
         <noscript><p class="lf-result-note">The Leak Finder needs JavaScript. You can still <a href="/growth-audit/">request a free Growth Audit</a>.</p></noscript>
       </div>
@@ -398,5 +411,5 @@ const steps = [
     </div>
   </section>
 
-  <script is:inline src="/js/home.js?v=1.0" defer></script>
+  <script is:inline src="/js/home.js?v=1.2" defer></script>
 </Base>

@@ -331,9 +331,30 @@ function init3DTiltCards() {
    ========================================================================== */
 const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/3f8adf40568f4e569056df89472d0b74';
 
-function openModal() {
+function openModal(opts) {
   const modal = document.getElementById('modal');
-  if (modal) modal.classList.add('active');
+  if (!modal) return;
+  const ctxInput = document.getElementById('modal-lf-context');
+  const badge = document.getElementById('modal-lf-badge');
+  const growth = document.getElementById('modal-growth');
+  if (opts && opts.context) {
+    if (ctxInput) ctxInput.value = opts.context;
+    if (badge) {
+      badge.textContent = opts.badge || opts.context;
+      badge.hidden = false;
+    }
+    if (growth && opts.blocker) {
+      const hasOption = [...growth.options].some((o) => o.value === opts.blocker);
+      if (hasOption) growth.value = opts.blocker;
+    }
+  } else {
+    if (ctxInput) ctxInput.value = '';
+    if (badge) {
+      badge.textContent = '';
+      badge.hidden = true;
+    }
+  }
+  modal.classList.add('active');
 }
 
 function closeModal() {
@@ -467,6 +488,10 @@ async function handleModalSubmit(e) {
       statusDiv.innerText = 'Request received. We will be in touch as soon as we can to set up your free Growth Audit and website demo.';
     }
     form.reset();
+    const ctxReset = document.getElementById('modal-lf-context');
+    const badgeReset = document.getElementById('modal-lf-badge');
+    if (ctxReset) ctxReset.value = '';
+    if (badgeReset) { badgeReset.textContent = ''; badgeReset.hidden = true; }
     setTimeout(() => {
       closeModal();
       if (statusDiv) statusDiv.style.display = 'none';
@@ -524,6 +549,10 @@ async function handleModalSubmit(e) {
         statusDiv.innerText = 'Request received. We will be in touch as soon as we can to set up your free Growth Audit and website demo.';
       }
       form.reset();
+      const ctxDone = document.getElementById('modal-lf-context');
+      const badgeDone = document.getElementById('modal-lf-badge');
+      if (ctxDone) ctxDone.value = '';
+      if (badgeDone) { badgeDone.textContent = ''; badgeDone.hidden = true; }
       setTimeout(() => {
         closeModal();
         if (statusDiv) statusDiv.style.display = 'none';

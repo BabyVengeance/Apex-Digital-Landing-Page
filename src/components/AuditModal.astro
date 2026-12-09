@@ -10,11 +10,13 @@ import GrowthField from './GrowthField.astro';
       Tell us where to find your business. We look at your whole online presence, show you where clients are slipping away,
       and build you a free website demo of the fix.
     </p>
+    <p class="modal-context-badge" id="modal-lf-badge" hidden></p>
 
     <form id="modal-form" action="https://formsubmit.co/3f8adf40568f4e569056df89472d0b74" method="POST" onsubmit="handleModalSubmit(event)">
       <input type="hidden" name="_subject" value="Free Growth Audit + Website Demo Request - Apex Digital SA">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="leak_finder_context" id="modal-lf-context" value="">
       <div class="hp-wrap" aria-hidden="true">
         <input type="text" name="_apex_honey" class="hp-shield" tabindex="-1" autocomplete="off" aria-hidden="true">
       </div>

@@ -4,8 +4,26 @@
    inner-page building blocks, reveal states and accessibility fixes. Tokens come from styles.css.
    ========================================================================== */
 
-:root, [data-theme="dark"] { --wf-line: rgba(245, 243, 239, 0.46); --lattice-line: rgba(245, 243, 239, 0.035); }
-[data-theme="light"] { --wf-line: rgba(10, 10, 14, 0.42); --lattice-line: rgba(10, 10, 14, 0.045); }
+:root, [data-theme="dark"] {
+  --wf-line: rgba(245, 243, 239, 0.46);
+  --lattice-line: rgba(245, 243, 239, 0.035);
+  --lf-bg: rgba(12, 12, 17, 0.85);
+  --lf-bg-hover: rgba(24, 24, 33, 0.95);
+  --lf-bg-active: linear-gradient(135deg, rgba(223, 195, 138, 0.14) 0%, rgba(223, 195, 138, 0.04) 100%);
+  --lf-ring: rgba(255, 255, 255, 0.24);
+  --lf-check-ink: #040405;
+  --lf-sheen: rgba(255, 255, 255, 0.05);
+}
+[data-theme="light"] {
+  --wf-line: rgba(10, 10, 14, 0.42);
+  --lattice-line: rgba(10, 10, 14, 0.045);
+  --lf-bg: #FFFFFF;
+  --lf-bg-hover: #F7F5F0;
+  --lf-bg-active: linear-gradient(135deg, rgba(184, 146, 85, 0.14) 0%, rgba(184, 146, 85, 0.04) 100%);
+  --lf-ring: rgba(10, 10, 14, 0.26);
+  --lf-check-ink: #FFFFFF;
+  --lf-sheen: rgba(255, 255, 255, 0.7);
+}
 
 html { overflow-x: clip; }
 body { overflow-x: clip; }
@@ -276,25 +294,81 @@ canvas[data-wf] { display: block; pointer-events: none; }
 .leak-finder-section { background: var(--bg-obsidian); }
 .leak-finder-form { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
 .lf-group { border: 0; min-width: 0; }
-.lf-legend { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--text-white); margin-bottom: 16px; }
+.lf-group-stage { grid-column: 1 / -1; }
+.lf-legend { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--text-white); margin-bottom: 16px; }
+.lf-step-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border-champagne); background: var(--champagne-glow); color: var(--champagne); font-size: 0.78rem; font-weight: 700; flex-shrink: 0; }
+.lf-stage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .lf-options { display: flex; flex-direction: column; gap: 10px; }
-.lf-option { position: relative; display: flex; align-items: center; min-height: 48px; padding: 12px 16px 12px 48px; border: 1px solid var(--border-subtle); border-radius: 4px; cursor: pointer; color: var(--text-ivory); font-size: 0.95rem; transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out); }
-.lf-option input { position: absolute; left: 16px; width: 18px; height: 18px; accent-color: var(--champagne); cursor: pointer; }
-.lf-option:has(input:checked) { border-color: var(--champagne); background: var(--champagne-glow); }
-.lf-option:has(input:focus-visible) { outline: 2px solid var(--champagne); outline-offset: 2px; }
-.lf-option:active { transform: scale(0.99); }
-.lf-result { margin-top: 40px; padding: 36px; border: 1px solid var(--border-champagne); border-radius: 4px; background: var(--bg-pitch); }
+.lf-input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.lf-option {
+  position: relative; display: flex; align-items: center; gap: 14px;
+  min-height: 50px; padding: 13px 16px;
+  border: 1px solid var(--border-subtle); border-radius: 8px;
+  background: var(--lf-bg); box-shadow: inset 0 1px 0 var(--lf-sheen);
+  cursor: pointer; color: var(--text-ivory); font-size: 0.94rem; line-height: 1.4;
+  transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out), box-shadow 180ms var(--ease-out), transform 140ms var(--ease-out), color 180ms var(--ease-out);
+}
+.lf-label-text { flex: 1; transition: color 160ms var(--ease-out); }
+.lf-check {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 1.5px solid var(--lf-ring); background: transparent;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  color: var(--lf-check-ink);
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+.lf-check svg { width: 11px; height: 11px; opacity: 0; transform: scale(0.5); transition: opacity 160ms var(--ease-out), transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .lf-option:hover { border-color: var(--border-champagne); background: var(--lf-bg-hover); }
+  .lf-option:hover .lf-check { border-color: var(--champagne); }
+  .lf-option:hover .lf-stage-icon { color: var(--champagne); }
+}
+.lf-option:active { transform: scale(0.985); }
+.lf-option:has(.lf-input:focus-visible) { outline: 2px solid var(--champagne); outline-offset: 2px; }
+.lf-option:has(.lf-input:checked) {
+  border-color: var(--border-champagne-bright);
+  background: var(--lf-bg-active);
+  color: var(--text-white);
+  box-shadow: inset 3px 0 0 var(--champagne), 0 10px 26px -14px rgba(223, 195, 138, 0.35);
+}
+.lf-option:has(.lf-input:checked) .lf-label-text { color: var(--text-white); font-weight: 600; }
+.lf-option:has(.lf-input:checked) .lf-check {
+  border-color: var(--champagne); background: var(--champagne);
+  box-shadow: 0 0 0 4px rgba(223, 195, 138, 0.16);
+  transform: scale(1.04);
+}
+.lf-option:has(.lf-input:checked) .lf-check svg { opacity: 1; transform: scale(1); }
+.lf-stage-option { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; min-height: 92px; padding: 18px 18px 18px 20px; }
+.lf-stage-option:has(.lf-input:checked) { box-shadow: inset 0 2px 0 var(--champagne), 0 12px 28px -14px rgba(223, 195, 138, 0.35); }
+.lf-stage-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+.lf-stage-id { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.lf-stage-icon { width: 18px; height: 18px; color: var(--text-muted); flex-shrink: 0; transition: color 180ms var(--ease-out); }
+.lf-option:has(.lf-input:checked) .lf-stage-icon { color: var(--champagne); }
+.lf-stage-title { font-family: var(--font-display); font-weight: 700; color: var(--text-white); font-size: 0.96rem; line-height: 1.25; }
+.lf-stage-sub { color: var(--text-muted); font-size: 0.83rem; line-height: 1.45; padding-right: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .lf-option, .lf-check, .lf-check svg, .lf-stage-icon, .lf-label-text { transition: none; }
+  .lf-option:active, .lf-option:has(.lf-input:checked) .lf-check { transform: none; }
+}
+.lf-prompt { margin-top: 20px; color: var(--text-muted); font-size: 0.9rem; }
+.lf-result { margin-top: 40px; padding: 36px; border: 1px solid var(--border-champagne); border-radius: 6px; background: var(--bg-pitch); }
 .lf-result-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin-bottom: 20px; }
-.lf-result-list { list-style: decimal inside; display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; }
+.lf-result-list { list-style: decimal inside; display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
 .lf-result-list li::marker { color: var(--champagne); font-weight: 700; }
 .lf-result-list strong { color: var(--text-white); }
 .lf-result-list span { display: block; color: var(--text-muted); line-height: 1.65; margin-top: 4px; padding-left: 1.4em; }
+.lf-start { margin: 0 0 20px; padding: 18px 20px; border-left: 2px solid var(--champagne); background: var(--surface-card); border-radius: 0 4px 4px 0; }
+.lf-start-label { display: block; font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: var(--champagne); margin-bottom: 6px; }
+.lf-start p { margin: 0; color: var(--text-ivory); font-size: 0.94rem; line-height: 1.65; }
 .lf-result-note { color: var(--text-dim); font-size: 0.85rem; margin-bottom: 24px; }
 .lf-result-note a { color: var(--champagne); }
+.lf-result-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.modal-context-badge { margin: -12px 0 20px; padding: 10px 14px; border: 1px solid var(--border-champagne); background: var(--champagne-glow); border-radius: 4px; color: var(--text-ivory); font-size: 0.85rem; line-height: 1.45; }
 @media (max-width: 768px) {
   .leak-finder.auditor-card { padding: 32px 20px; }
   .leak-finder-form { grid-template-columns: 1fr; gap: 28px; }
+  .lf-stage-grid { grid-template-columns: 1fr; }
   .lf-result { padding: 24px 18px; }
+  .lf-result-actions > * { width: 100%; justify-content: center; }
 }
 
 /* ---------- FAQ: question as a real heading ---------- */

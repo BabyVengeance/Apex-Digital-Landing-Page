@@ -1,25 +1,24 @@
 ---
 // The site-wide request form. Same FormSubmit endpoint, honeypot, POPIA consent and handler (handleModalSubmit in app.js) as before.
 import GrowthField from './GrowthField.astro';
+import { org } from '../data/site.js';
 ---
 <div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal-content border-beam-card">
     <button type="button" class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
-    <h2 class="modal-title" id="modal-title">Get your free <span class="text-champagne-gradient">Growth Audit and website demo</span></h2>
-    <p class="modal-subtitle">
-      Tell us where to find your business. We look at your whole online presence, show you where clients are slipping away,
-      and build you a free website demo of the fix.
-    </p>
-    <p class="modal-context-badge" id="modal-lf-badge" hidden></p>
+    <div id="modal-form-view">
+      <h2 class="modal-title" id="modal-title">Get your free <span class="text-champagne-gradient">Growth Audit and website demo</span></h2>
+      <p class="modal-subtitle">
+        Tell us where to find your business. We look at your whole online presence, show you where clients are slipping away,
+        and build you a free website demo of the fix.
+      </p>
+      <p class="modal-context-badge" id="modal-lf-badge" hidden></p>
 
-    <form id="modal-form" action="https://formsubmit.co/3f8adf40568f4e569056df89472d0b74" method="POST" onsubmit="handleModalSubmit(event)">
-      <input type="hidden" name="_subject" value="Free Growth Audit + Website Demo Request - Apex Digital SA">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="leak_finder_context" id="modal-lf-context" value="">
-      <div class="hp-wrap" aria-hidden="true">
-        <input type="text" name="_apex_honey" class="hp-shield" tabindex="-1" autocomplete="off" aria-hidden="true">
-      </div>
+      <form id="modal-form" action="https://formsubmit.co/3f8adf40568f4e569056df89472d0b74" method="POST">
+        <input type="hidden" name="_subject" value="Free Growth Audit + Website Demo Request - Apex Digital SA">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="leak_finder_context" id="modal-lf-context" value="">
 
       <div class="form-group modal-field">
         <label class="form-label" for="modal-name">Your name</label>
@@ -53,6 +52,24 @@ import GrowthField from './GrowthField.astro';
         <span>We use your details only for this request. We never sell or share them.</span>
       </p>
       <div id="modal-form-status" class="form-status" role="status" aria-live="polite"></div>
+      <div class="hp-wrap" aria-hidden="true">
+        <input type="text" name="_honey" class="hp-shield" tabindex="-1" autocomplete="new-password" readonly data-lpignore="true" data-1p-ignore="true" aria-hidden="true">
+      </div>
     </form>
+    </div>
+
+    <div id="modal-form-confirmation" class="form-confirmation form-confirmation-modal" role="status" aria-live="polite" hidden>
+      <div class="form-confirmation-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+      </div>
+      <h3 class="form-confirmation-title" tabindex="-1">Request received. We will get back to you.</h3>
+      <p class="form-confirmation-body" data-confirmation-body>
+        Thank you for reaching out. We have your details and will reply as soon as we can with your free Growth Audit and website demo.
+      </p>
+      <div class="form-confirmation-actions">
+        <button type="button" class="btn-champagne" data-modal-done>Done</button>
+        <a href={org.whatsappHref} target="_blank" rel="noopener" class="btn-outline-luxury">WhatsApp {org.phoneDisplay}</a>
+      </div>
+    </div>
   </div>
 </div>

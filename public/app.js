@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollAnimations();
   initWorkPreviews();
   initEcosystemCanvas();
+  initLeadForms();
 
   // Register service worker for offline edge caching (production HTTPS only)
   if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
@@ -331,12 +332,52 @@ function init3DTiltCards() {
    ========================================================================== */
 const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/3f8adf40568f4e569056df89472d0b74';
 
+function setModalFormView(showConfirmation) {
+  const formView = document.getElementById('modal-form-view');
+  const confirmPanel = document.getElementById('modal-form-confirmation');
+  const modalContent = document.querySelector('#modal .modal-content');
+  if (formView) formView.hidden = Boolean(showConfirmation);
+  if (confirmPanel) confirmPanel.hidden = !showConfirmation;
+  if (modalContent) modalContent.scrollTop = 0;
+}
+
+function resetStatusBox(statusDiv) {
+  if (!statusDiv) return;
+  statusDiv.style.display = 'none';
+  statusDiv.textContent = '';
+}
+
+function showStatusBox(statusDiv, tone, message) {
+  if (!statusDiv) return;
+  const styles = {
+    info: {
+      bg: 'rgba(212, 175, 55, 0.1)',
+      color: '#dfc38a',
+      border: '1px solid rgba(212, 175, 55, 0.3)',
+    },
+    error: {
+      bg: 'rgba(220, 53, 69, 0.15)',
+      color: '#e74c3c',
+      border: '1px solid rgba(231, 76, 60, 0.4)',
+    },
+  };
+  const palette = styles[tone] || styles.info;
+  statusDiv.style.display = 'block';
+  statusDiv.style.backgroundColor = palette.bg;
+  statusDiv.style.color = palette.color;
+  statusDiv.style.border = palette.border;
+  statusDiv.textContent = message;
+}
+
 function openModal(opts) {
   const modal = document.getElementById('modal');
   if (!modal) return;
   const ctxInput = document.getElementById('modal-lf-context');
   const badge = document.getElementById('modal-lf-badge');
   const growth = document.getElementById('modal-growth');
+  const statusDiv = document.getElementById('modal-form-status');
+  setModalFormView(false);
+  resetStatusBox(statusDiv);
   if (opts && opts.context) {
     if (ctxInput) ctxInput.value = opts.context;
     if (badge) {
@@ -376,59 +417,82 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-async function handleFormSubmit(e) {
-  e.preventDefault();
-  const form = e.target;
-  const submitBtn = document.getElementById('intake-submit-btn');
-  const statusDiv = document.getElementById('intake-form-status');
-  const originalBtnText = submitBtn ? submitBtn.innerText : 'Submit Website Intake Protocol';
+function showLeadConfirmation({ form, statusDiv, formContainer, confirmPanel, isModal, rawName }) {
+  resetStatusBox(statusDiv);
+  const firstName = (rawName || '').trim().split(/\s+/)[0] || '';
+  const bodyEl = confirmPanel ? confirmPanel.querySelector('[data-confirmation-body]') : null;
+  if (bodyEl) {
+    bodyEl.textContent = firstName
+      ? `Thank you, ${firstName}. We have your details and will get back to you as soon as we can with your free Growth Audit and website demo.`
+      : 'Thank you for reaching out. We have your details and will get back to you as soon as we can with your free Growth Audit and website demo.';
+  }
 
-  const formData = new FormData(form);
-
-  // Anti-Spam Honeypot Trap
-  if (formData.get('_apex_honey')) {
-    console.warn('Bot transmission intercepted by honeypot.');
-    if (statusDiv) {
-      statusDiv.style.display = 'block';
-      statusDiv.style.backgroundColor = 'rgba(40, 167, 69, 0.15)';
-      statusDiv.style.color = '#2ecc71';
-      statusDiv.style.border = '1px solid rgba(46, 204, 113, 0.4)';
-      statusDiv.innerText = 'Request received. We will be in touch as soon as we can.';
+  form.reset();
+  if (isModal) {
+    const ctxDone = document.getElementById('modal-lf-context');
+    const badgeDone = document.getElementById('modal-lf-badge');
+    if (ctxDone) ctxDone.value = '';
+    if (badgeDone) {
+      badgeDone.textContent = '';
+      badgeDone.hidden = true;
     }
-    form.reset();
+    setModalFormView(true);
+  } else {
+    if (formContainer) formContainer.hidden = true;
+    if (confirmPanel) {
+      confirmPanel.hidden = false;
+      confirmPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  if (confirmPanel) {
+    const titleEl = confirmPanel.querySelector('.form-confirmation-title');
+    if (titleEl) titleEl.focus({ preventScroll: true });
+  }
+}
+
+async function submitLeadForm(e, { form, submitBtn, statusDiv, formContainer, confirmPanel, isModal }) {
+  e.preventDefault();
+  if (!form || form.dataset.submitting === 'true') return;
+
+  const originalBtnText = submitBtn ? submitBtn.textContent : 'Send my request';
+  const formData = new FormData(form);
+  const rawName = String(formData.get('name') || '');
+
+  // Honeypot guard (silent confirmation without network call if a bot mutates it)
+  if (formData.get('_honey') || formData.get('_apex_honey')) {
+    console.warn('Bot submission intercepted by honeypot.');
+    showLeadConfirmation({ form, statusDiv, formContainer, confirmPanel, isModal, rawName });
     return;
   }
 
-  // Affirmative POPIA Consent Verification
+  // Affirmative POPIA consent verification
   const popiaConsent = form.querySelector('input[name="popia_consent"]');
   if (popiaConsent && !popiaConsent.checked) {
-    if (statusDiv) {
-      statusDiv.style.display = 'block';
-      statusDiv.style.backgroundColor = 'rgba(220, 53, 69, 0.15)';
-      statusDiv.style.color = '#e74c3c';
-      statusDiv.style.border = '1px solid rgba(231, 76, 60, 0.4)';
-      statusDiv.innerText = 'Please agree to the POPIA Privacy Policy consent checkbox before submitting.';
-    }
+    showStatusBox(
+      statusDiv,
+      'error',
+      'Please tick the privacy consent box before sending your request.'
+    );
+    if (statusDiv) statusDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     return;
   }
 
+  form.dataset.submitting = 'true';
   if (submitBtn) {
     submitBtn.disabled = true;
-    submitBtn.innerText = 'Sending...';
+    submitBtn.textContent = 'Sending...';
   }
-
-  if (statusDiv) {
-    statusDiv.style.display = 'block';
-    statusDiv.style.backgroundColor = 'rgba(212, 175, 55, 0.1)';
-    statusDiv.style.color = '#dfc38a';
-    statusDiv.style.border = '1px solid rgba(212, 175, 55, 0.3)';
-    statusDiv.innerText = 'Sending your request to Apex Digital SA...';
-  }
+  showStatusBox(statusDiv, 'info', 'Sending your request to Apex Digital SA...');
 
   try {
     const payload = {};
-    formData.forEach((value, key) => { payload[key] = value; });
-    delete payload['_apex_honey'];
+    formData.forEach((value, key) => {
+      if (key === '_honey' || key === '_apex_honey') return;
+      payload[key] = typeof value === 'string' ? value.trim() : value;
+    });
+    payload.page_url = window.location.href;
+    payload.form_source = isModal ? 'Site-wide audit modal' : 'Page contact/audit form';
 
     const response = await fetch(FORMSUBMIT_ENDPOINT, {
       method: 'POST',
@@ -440,139 +504,93 @@ async function handleFormSubmit(e) {
     });
 
     const result = await response.json().catch(() => ({}));
+    const isSuccess = response.ok && (result.success === 'true' || result.success === true);
 
-    if (response.ok || result.success === "true" || result.success === true) {
-      if (statusDiv) {
-        statusDiv.style.backgroundColor = 'rgba(40, 167, 69, 0.15)';
-        statusDiv.style.color = '#2ecc71';
-        statusDiv.style.border = '1px solid rgba(46, 204, 113, 0.4)';
-        statusDiv.innerText = 'Request received. We will be in touch as soon as we can to set up your free Growth Audit and website demo.';
-      }
-      form.reset();
-    } else {
+    if (!isSuccess) {
       throw new Error(result.message || 'Submission failed');
     }
+
+    showLeadConfirmation({ form, statusDiv, formContainer, confirmPanel, isModal, rawName });
   } catch (err) {
     console.error('FormSubmit Error:', err);
-    if (statusDiv) {
-      statusDiv.style.backgroundColor = 'rgba(220, 53, 69, 0.15)';
-      statusDiv.style.color = '#e74c3c';
-      statusDiv.style.border = '1px solid rgba(231, 76, 60, 0.4)';
-      statusDiv.innerText = 'That did not go through. Please send us a WhatsApp on +27 69 522 4226 or email info@apexdigitalsa.com instead.';
-    }
+    showStatusBox(
+      statusDiv,
+      'error',
+      'That did not go through. Please try again, or WhatsApp us on +27 69 522 4226 or email info@apexdigitalsa.com.'
+    );
+    if (statusDiv) statusDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   } finally {
+    delete form.dataset.submitting;
     if (submitBtn) {
       submitBtn.disabled = false;
-      submitBtn.innerText = originalBtnText;
+      submitBtn.textContent = originalBtnText;
     }
   }
 }
 
-async function handleModalSubmit(e) {
-  e.preventDefault();
-  const form = e.target;
-  const submitBtn = document.getElementById('modal-submit-btn');
-  const statusDiv = document.getElementById('modal-form-status');
-  const originalBtnText = submitBtn ? submitBtn.innerText : 'Request Free Consultation & Demo Website';
+function getLeadFormConfig(kind) {
+  if (kind === 'modal') {
+    const form = document.getElementById('modal-form');
+    return {
+      form,
+      submitBtn: document.getElementById('modal-submit-btn'),
+      statusDiv: document.getElementById('modal-form-status'),
+      formContainer: document.getElementById('modal-form-view'),
+      confirmPanel: document.getElementById('modal-form-confirmation'),
+      isModal: true,
+    };
+  }
+  const form = document.getElementById('intake-form');
+  return {
+    form,
+    submitBtn: document.getElementById('intake-submit-btn'),
+    statusDiv: document.getElementById('intake-form-status'),
+    formContainer: form,
+    confirmPanel: document.getElementById('intake-form-confirmation'),
+    isModal: false,
+  };
+}
 
-  const formData = new FormData(form);
+function handleFormSubmit(e) {
+  return submitLeadForm(e, getLeadFormConfig('intake'));
+}
 
-  // Anti-Spam Honeypot Trap
-  if (formData.get('_apex_honey')) {
-    console.warn('Bot transmission intercepted by modal honeypot.');
-    if (statusDiv) {
-      statusDiv.style.display = 'block';
-      statusDiv.style.backgroundColor = 'rgba(40, 167, 69, 0.15)';
-      statusDiv.style.color = '#2ecc71';
-      statusDiv.style.border = '1px solid rgba(46, 204, 113, 0.4)';
-      statusDiv.innerText = 'Request received. We will be in touch as soon as we can to set up your free Growth Audit and website demo.';
-    }
-    form.reset();
-    const ctxReset = document.getElementById('modal-lf-context');
-    const badgeReset = document.getElementById('modal-lf-badge');
-    if (ctxReset) ctxReset.value = '';
-    if (badgeReset) { badgeReset.textContent = ''; badgeReset.hidden = true; }
-    setTimeout(() => {
-      closeModal();
-      if (statusDiv) statusDiv.style.display = 'none';
-    }, 2000);
-    return;
+function handleModalSubmit(e) {
+  return submitLeadForm(e, getLeadFormConfig('modal'));
+}
+
+function initLeadForms() {
+  const intakeForm = document.getElementById('intake-form');
+  if (intakeForm && !intakeForm.dataset.bound) {
+    intakeForm.dataset.bound = 'true';
+    intakeForm.addEventListener('submit', handleFormSubmit);
   }
 
-  // Affirmative POPIA Consent Verification
-  const popiaConsent = form.querySelector('input[name="popia_consent"]');
-  if (popiaConsent && !popiaConsent.checked) {
-    if (statusDiv) {
-      statusDiv.style.display = 'block';
-      statusDiv.style.backgroundColor = 'rgba(220, 53, 69, 0.15)';
-      statusDiv.style.color = '#e74c3c';
-      statusDiv.style.border = '1px solid rgba(231, 76, 60, 0.4)';
-      statusDiv.innerText = 'Please agree to the POPIA Privacy Policy consent checkbox before submitting.';
-    }
-    return;
+  const modalForm = document.getElementById('modal-form');
+  if (modalForm && !modalForm.dataset.bound) {
+    modalForm.dataset.bound = 'true';
+    modalForm.addEventListener('submit', handleModalSubmit);
   }
 
-  if (submitBtn) {
-    submitBtn.disabled = true;
-    submitBtn.innerText = 'Submitting Request...';
-  }
-
-  if (statusDiv) {
-    statusDiv.style.display = 'block';
-    statusDiv.style.backgroundColor = 'rgba(212, 175, 55, 0.1)';
-    statusDiv.style.color = '#dfc38a';
-    statusDiv.style.border = '1px solid rgba(212, 175, 55, 0.3)';
-    statusDiv.innerText = 'Sending your request...';
-  }
-
-  try {
-    const payload = {};
-    formData.forEach((value, key) => { payload[key] = value; });
-    delete payload['_apex_honey'];
-
-    const response = await fetch(FORMSUBMIT_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify(payload)
+  const resetBtn = document.querySelector('[data-form-reset="intake"]');
+  if (resetBtn && !resetBtn.dataset.bound) {
+    resetBtn.dataset.bound = 'true';
+    resetBtn.addEventListener('click', () => {
+      const form = document.getElementById('intake-form');
+      const confirmPanel = document.getElementById('intake-form-confirmation');
+      const statusDiv = document.getElementById('intake-form-status');
+      const nameInput = document.getElementById('intake-name');
+      if (confirmPanel) confirmPanel.hidden = true;
+      if (form) form.hidden = false;
+      resetStatusBox(statusDiv);
+      if (nameInput) nameInput.focus();
     });
+  }
 
-    const result = await response.json().catch(() => ({}));
-
-    if (response.ok || result.success === "true" || result.success === true) {
-      if (statusDiv) {
-        statusDiv.style.backgroundColor = 'rgba(40, 167, 69, 0.15)';
-        statusDiv.style.color = '#2ecc71';
-        statusDiv.style.border = '1px solid rgba(46, 204, 113, 0.4)';
-        statusDiv.innerText = 'Request received. We will be in touch as soon as we can to set up your free Growth Audit and website demo.';
-      }
-      form.reset();
-      const ctxDone = document.getElementById('modal-lf-context');
-      const badgeDone = document.getElementById('modal-lf-badge');
-      if (ctxDone) ctxDone.value = '';
-      if (badgeDone) { badgeDone.textContent = ''; badgeDone.hidden = true; }
-      setTimeout(() => {
-        closeModal();
-        if (statusDiv) statusDiv.style.display = 'none';
-      }, 2500);
-    } else {
-      throw new Error(result.message || 'Submission failed');
-    }
-  } catch (err) {
-    console.error('FormSubmit Modal Error:', err);
-    if (statusDiv) {
-      statusDiv.style.backgroundColor = 'rgba(220, 53, 69, 0.15)';
-      statusDiv.style.color = '#e74c3c';
-      statusDiv.style.border = '1px solid rgba(231, 76, 60, 0.4)';
-      statusDiv.innerText = 'That did not go through. Please send us a WhatsApp on +27 69 522 4226 or email info@apexdigitalsa.com instead.';
-    }
-  } finally {
-    if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.innerText = originalBtnText;
-    }
+  const doneBtn = document.querySelector('[data-modal-done]');
+  if (doneBtn && !doneBtn.dataset.bound) {
+    doneBtn.dataset.bound = 'true';
+    doneBtn.addEventListener('click', () => closeModal());
   }
 }
 

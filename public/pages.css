@@ -322,6 +322,17 @@ canvas[data-wf] { display: block; pointer-events: none; }
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 30%, transparent 75%);
 }
 .simulator-card { max-width: 1050px; }
+.engine-header-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center; margin-bottom: 32px; }
+.engine-header-grid .section-header { text-align: left; margin: 0; }
+.engine-header-grid .section-subtitle { margin: 0; }
+.engine-stage-wf { width: 100%; height: 280px; display: block; }
+@media (max-width: 900px) {
+  .engine-header-grid { grid-template-columns: 1fr; gap: 20px; margin-bottom: 28px; }
+  .engine-header-grid .section-header { text-align: center; }
+  .engine-header-grid .section-subtitle { margin: 0 auto; }
+  .engine-stage-wf { height: 210px; }
+}
+@media (max-width: 480px) { .engine-stage-wf { height: 190px; } }
 .tier-picker .calc-btn-group { grid-template-columns: repeat(3, 1fr); }
 .tier-picker .calc-tier-btn { min-height: 64px; }
 .tier-panel { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; margin-top: 32px; padding: 36px; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--bg-pitch); }
@@ -440,7 +451,7 @@ canvas[data-wf] { display: block; pointer-events: none; }
   /* styles.css forces 3.5rem on every section at small widths; the inner-page hero must clear the fixed header. */
   section.page-hero { padding-top: 120px !important; padding-bottom: 64px !important; }
   .page-hero .container { grid-template-columns: 1fr; gap: 8px; }
-  .page-hero-wf { max-height: 180px; aspect-ratio: auto; height: 180px; margin-top: 24px; }
+  .page-hero-wf { max-height: 220px; aspect-ratio: auto; height: 220px; margin-top: 24px; }
 }
 
 .breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 24px; list-style: none; }

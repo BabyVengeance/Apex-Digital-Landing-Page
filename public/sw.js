@@ -1,10 +1,11 @@
-const CACHE_NAME = 'apex-cache-v42';
+const CACHE_NAME = 'apex-cache-v43';
 const ASSETS = [
   '/',
   '/styles.css',
   '/pages.css',
   '/app.js',
   '/js/peak-terrain.js',
+  '/js/growth-engine-wf.js',
   '/js/wireframe.js',
   '/js/reveal.js',
   '/assets/images/logo-dark.webp',

@@ -967,6 +967,7 @@
   function makeScene(canvas) {
     const kind = canvas.dataset.wf;
     if (kind === 'peak' && window.ApexPeakTerrain) return null;
+    if (kind === 'engine' && window.ApexGrowthEngine) return null;
     if (!shapes[kind]) return null;
     const model = shapes[kind]();
     const ctx = canvas.getContext('2d');

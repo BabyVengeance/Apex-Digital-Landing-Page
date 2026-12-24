@@ -7,14 +7,14 @@ import { org, projects, proofLine, socials } from '../../data/site.js';
 const crumbs = [{ name: 'About', path: '/about/' }];
 ---
 <Base
-  title="About Apex Digital SA | Durban growth partner, founded by Rohan Ramlall"
-  description="Apex Digital SA is a Durban growth partner founded by Rohan Ramlall. We find where South African businesses lose clients online, fix it and run it every month."
+  title="About Apex Digital SA | Web & Marketing Agency Durban"
+  description="Apex Digital SA is a Durban digital marketing, web development and SEO agency founded by Rohan Ramlall, serving South African and international businesses."
   pageType="AboutPage"
   breadcrumbs={crumbs}
 >
   <PageHero
     title="About Apex Digital SA"
-    lede={`Apex Digital SA is a growth partner based in Durban, founded by ${org.founder}. We work with South African businesses that are good at what they do but lose clients online: to slow replies, missing reviews, a weak website or a Google profile nobody can find. We find those leaks, fix them, and keep everything running every month.`}
+    lede={`Apex Digital SA is a digital marketing, website development and SEO agency in Durban, founded by ${org.founder}, working as a growth partner for South African and international businesses. We work with businesses that are good at what they do but lose clients online: to slow replies, missing reviews, a weak website or a Google profile nobody can find. We find those leaks, fix them, and keep everything running every month.`}
     crumbs={crumbs}
     wf="peak"
     secondary={{ label: 'See our work', href: '/work/' }}
@@ -72,7 +72,7 @@ const crumbs = [{ name: 'About', path: '/about/' }];
         <div><dt>Registered name</dt><dd>{org.legalName}</dd></div>
         <div><dt>Registration number</dt><dd>{org.registration}</dd></div>
         <div><dt>Based in</dt><dd>{org.city}, {org.region}</dd></div>
-        <div><dt>Serving</dt><dd>Durban, KwaZulu-Natal and businesses across South Africa</dd></div>
+        <div><dt>Serving</dt><dd>Durban, KwaZulu-Natal, South Africa and international clients</dd></div>
         <div><dt>Email</dt><dd><a href={`mailto:${org.email}`}>{org.email}</a></dd></div>
         <div><dt>Phone and WhatsApp</dt><dd><a href={org.phoneHref}>{org.phoneDisplay}</a></dd></div>
         <div><dt>Live client websites</dt><dd>{projects.length}</dd></div>

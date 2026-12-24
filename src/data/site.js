@@ -1,7 +1,7 @@
 // Verified business facts. Every public page reads from here, so a change is made once.
 export const SITE_URL = 'https://apexdigitalsa.com';
 // Date the page copy last changed. Bump only when wording changes, never on a plain redeploy.
-export const CONTENT_UPDATED = '2026-12-07';
+export const CONTENT_UPDATED = '2026-12-24';
 
 export const org = {
   name: 'Apex Digital SA',

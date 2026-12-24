@@ -22,12 +22,12 @@ const listing = {
 const steps = [
   { step: 'Step 1', name: 'Audit', wf: 'scan', body: 'We look at your whole online presence the way a new customer would and find where enquiries are slipping away. Free, with a website demo of the fix.' },
   { step: 'Step 2', name: 'Plug', wf: 'bridge', body: 'We fix the biggest leaks first: the website, Google profile, reviews, booking, automation. Whatever brings you the most clients soonest.' },
-  { step: 'Step 3', name: 'Run', wf: 'loop', body: 'We keep it all running every month: content posted, reviews asked for, enquiries answered, changes made. You get on with the business.' },
+  { step: 'Step 3', name: 'Run', wf: 'engine', body: 'We keep it all running every month: content posted, reviews asked for, enquiries answered, changes made. You get on with the business.' },
 ];
 ---
 <Base
-  title="Durban growth partner: websites, SEO, AI | Apex Digital SA"
-  description="Apex Digital SA, Durban: we find where your business loses clients online, fix it with websites, search, automation and reviews, and keep it running."
+  title="Digital Marketing, Web Design & SEO | Apex Digital SA"
+  description="Apex Digital SA is a digital marketing, web development, SEO and AI automation agency in Durban, serving South Africa and international clients."
   pageType="WebPage"
   faqs={homeFaqs}
   bodyClass="page-home"
@@ -37,14 +37,13 @@ const steps = [
   <section class="hero">
     <div class="container">
       <div class="hero-content">
-        <div class="hero-tag">Durban growth partner</div>
+        <div class="hero-tag">Website development, SEO and digital marketing</div>
         <h1 class="hero-title" id="hero-title">
           <span class="hero-title-line"><span class="hero-title-inner">You run the business.</span></span>
           <span class="hero-title-line"><span class="hero-title-inner text-champagne-gradient">We bring the clients.</span></span>
         </h1>
         <p class="hero-description" id="hero-desc">
-          Apex Digital SA finds where your business is losing customers online, fixes it with websites, Google search,
-          automation and reviews, then keeps it all running every month. One partner, one plan, one point of contact.
+          Apex Digital SA is a Durban-based digital marketing, website development, SEO and AI automation agency working as a growth partner for South African and international businesses. We find where you lose clients online, fix it, and run it every month under one team.
         </p>
         <div class="hero-actions">
           <button type="button" class="btn-champagne" onclick="openModal()">
@@ -153,8 +152,7 @@ const steps = [
         </div>
         <div class="agency-content-col">
           <p class="agency-manifesto-text">
-            Apex Digital SA is a growth partner based in Durban. Instead of selling you a website and leaving, we take
-            responsibility for how your business shows up online and how quickly enquiries turn into customers.
+            Apex Digital SA is a digital marketing and web development agency in Durban that works as your growth partner across South Africa and internationally. Instead of selling you a website and leaving, we take responsibility for how your business shows up online and how quickly enquiries turn into customers.
           </p>
           <ol class="agency-pillars-grid method-steps">
             {steps.map((s) => (
@@ -179,7 +177,7 @@ const steps = [
       <div class="section-header">
         <span class="section-tag">What we plug</span>
         <h2 class="section-title">Eight ways we <span class="text-champagne-gradient">bring you clients</span></h2>
-        <p class="section-subtitle">Each one works on its own. The first six run together as the Apex Growth Engine; ads and content creation are quoted on top when you need them. If something else would get you clients, we will make a plan for it.</p>
+        <p class="section-subtitle">Website development, SEO, digital marketing, ads, content and AI automation under one roof. Each one works on its own. The first six run together as the Apex Growth Engine; ads and content creation are quoted on top when you need them. If something else would get you clients, we will make a plan for it.</p>
       </div>
       <div class="capabilities-grid">
         {services.map((s) => (
@@ -202,10 +200,13 @@ const steps = [
   <section class="simulator-section lattice-backdrop" id="growth-engine">
     <div class="container">
       <div class="simulator-card border-beam-card">
-        <div class="section-header" style="margin-bottom: 36px;">
-          <span class="section-tag">The Apex Growth Engine</span>
-          <h2 class="section-title">Pick how much <span class="text-champagne-gradient">we take off your plate</span></h2>
-          <p class="section-subtitle">Three monthly levels. Every one includes your website, hosting, upkeep and marketing, run by us. Pricing depends on your business, so we quote after your free audit.</p>
+        <div class="engine-header-grid">
+          <div class="section-header">
+            <span class="section-tag">The Apex Growth Engine</span>
+            <h2 class="section-title">Pick how much <span class="text-champagne-gradient">we take off your plate</span></h2>
+            <p class="section-subtitle">Three monthly levels. Every one includes your website, hosting, upkeep and marketing, run by us. Pricing depends on your business, so we quote after your free audit.</p>
+          </div>
+          <canvas class="engine-stage-wf" data-wf="engine" data-engine-tier="velocity" aria-hidden="true"></canvas>
         </div>
 
         <div class="tier-picker" data-tier-picker>
@@ -411,5 +412,5 @@ const steps = [
     </div>
   </section>
 
-  <script is:inline src="/js/home.js?v=1.2" defer></script>
+  <script is:inline src="/js/home.js?v=1.3" defer></script>
 </Base>

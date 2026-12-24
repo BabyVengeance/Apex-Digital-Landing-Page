@@ -15,7 +15,7 @@ function organization() {
     alternateName: ['Apex Digital', 'Apex Digital South Africa'],
     slogan: org.oneLiner,
     description:
-      'Apex Digital SA is a Durban-based growth partner for South African businesses. It audits a business\'s whole online presence, fixes where clients are being lost (website, SEO, ads, social media, content, automation, reviews and brand) and runs it every month under one team and one invoice.',
+      'Apex Digital SA is a Durban-based digital marketing, website development, SEO and AI automation agency working as a growth partner for South African and international businesses. It audits a business\'s whole online presence, fixes where clients are being lost (website, SEO, ads, social media, content, automation, reviews and brand) and runs it every month under one team and one invoice.',
     url: `${SITE_URL}/`,
     logo: abs('/assets/images/logo-dark.webp'),
     image: abs('/assets/images/logo-dark.webp'),
@@ -32,7 +32,7 @@ function organization() {
     founder: { '@id': FOUNDER_ID },
     employee: [{ '@id': FOUNDER_ID }],
     knowsAbout: [
-      'Website design', 'Search engine optimisation', 'Local SEO', 'Google Business Profile', 'AI search visibility',
+      'Digital marketing', 'Website development', 'Web development', 'Website design', 'Search engine optimization', 'Search engine optimisation', 'Local SEO', 'Google Business Profile', 'AI search visibility',
       'Social media marketing', 'Social media content creation', 'Pay-per-click advertising', 'Google Ads', 'Meta advertising', 'Marketing automation', 'AI chatbots', 'WhatsApp automation', 'Online reviews', 'Brand identity', 'POPIA',
     ],
     contactPoint: {

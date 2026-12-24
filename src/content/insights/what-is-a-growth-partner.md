@@ -5,7 +5,7 @@ description: A growth partner looks after everything that brings a business clie
 answer: A growth partner is one team that finds where a business loses clients online and fixes all of it, then runs it every month. Instead of hiring a web designer, a social media manager and an SEO agency separately, the business has one partner responsible for the website, search, social media, automation and reviews together.
 published: '2026-12-07'
 wireframe: peak
-related: [do-you-need-a-new-website, how-fast-should-you-reply-to-an-enquiry]
+related: [what-does-a-growth-partner-cost, do-you-need-a-new-website, how-fast-should-you-reply-to-an-enquiry]
 ---
 
 ## Why do businesses end up with five suppliers and no clients?

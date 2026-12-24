@@ -3,8 +3,8 @@
 export const industryContent = {
   'medical-practices': {
     wireframe: 'clinic',
-    h1: 'Growth partner for medical and aesthetic practices',
-    metaTitle: 'Websites and marketing for medical practices in Durban | Apex Digital SA',
+    h1: 'Websites and digital marketing for medical and aesthetic practices',
+    metaTitle: 'Medical Practice Websites & Marketing | Apex Digital SA',
     metaDescription:
       'Apex Digital SA builds and runs websites, Google profiles, booking paths and reviews for medical and aesthetic practices in Durban and across South Africa, within POPIA and HPCSA rules.',
     lede:
@@ -31,8 +31,8 @@ export const industryContent = {
   },
   'ecommerce-brands': {
     wireframe: 'store',
-    h1: 'Growth partner for e-commerce and product brands',
-    metaTitle: 'Shopify stores and marketing for South African product brands | Apex Digital SA',
+    h1: 'Shopify stores and digital marketing for product brands',
+    metaTitle: 'Shopify Stores & E-Commerce Marketing | Apex Digital SA',
     metaDescription:
       'Apex Digital SA builds Shopify stores, product customisers and shipping integrations for South African product brands, then runs their marketing, search and automation every month.',
     lede:
@@ -59,8 +59,8 @@ export const industryContent = {
   },
   'logistics-and-b2b': {
     wireframe: 'bridge',
-    h1: 'Growth partner for logistics and B2B companies',
-    metaTitle: 'Websites and lead generation for logistics and B2B companies | Apex Digital SA',
+    h1: 'Websites and digital marketing for logistics and B2B companies',
+    metaTitle: 'Logistics & B2B Websites & Marketing | Apex Digital SA',
     metaDescription:
       'Apex Digital SA builds quote-ready websites, enquiry routing and search visibility for South African logistics, freight and B2B companies, then runs them every month.',
     lede:
@@ -87,8 +87,8 @@ export const industryContent = {
   },
   'non-profits': {
     wireframe: 'impact',
-    h1: 'Growth partner for non-profits and NPOs',
-    metaTitle: 'Websites and donor engagement for South African non-profits | Apex Digital SA',
+    h1: 'Websites and donor marketing for non-profits and NPOs',
+    metaTitle: 'Non-Profit Websites & Donor Marketing | Apex Digital SA',
     metaDescription:
       'Apex Digital SA builds websites with clear programme pages, galleries and donation paths for South African non-profits, then keeps them updated so donors can see the work.',
     lede:
@@ -115,8 +115,8 @@ export const industryContent = {
   },
   automotive: {
     wireframe: 'scan',
-    h1: 'Growth partner for automotive businesses',
-    metaTitle: 'Websites and marketing for automotive businesses in Durban | Apex Digital SA',
+    h1: 'Websites and digital marketing for automotive businesses',
+    metaTitle: 'Automotive Websites & Marketing SA | Apex Digital SA',
     metaDescription:
       'Websites, Google profiles, ads and booking for South African workshops, panel beaters, dealers and vehicle customisers, built by Apex Digital SA so the work sells itself on a phone.',
     lede:
@@ -143,8 +143,8 @@ export const industryContent = {
   },
   'law-firms': {
     wireframe: 'lattice',
-    h1: 'Growth partner for attorneys and law firms',
-    metaTitle: 'Websites and marketing for law firms in Durban | Apex Digital SA',
+    h1: 'Websites and digital marketing for attorneys and law firms',
+    metaTitle: 'Law Firm Websites & Marketing SA | Apex Digital SA',
     metaDescription:
       'Practice-area pages, fast first replies and POPIA-safe intake for South African attorneys, written by Apex Digital SA within the Legal Practice Council\'s marketing rules.',
     lede:
@@ -176,8 +176,8 @@ export const industryContent = {
   },
   'professional-services': {
     wireframe: 'nodes',
-    h1: 'Growth partner for accountants, financial advisers and professional services',
-    metaTitle: 'Marketing for accountants and professional services | Apex Digital SA',
+    h1: 'Websites and digital marketing for accountants, financial advisers and professional services',
+    metaTitle: 'Marketing for Accountants & Advisers | Apex Digital SA',
     metaDescription:
       'Websites, LinkedIn, search and follow-up for South African accountants, financial advisers, consultants and other professional firms, from Apex Digital SA in Durban.',
     lede:
@@ -209,8 +209,8 @@ export const industryContent = {
   },
   'trades-and-home-services': {
     wireframe: 'pin',
-    h1: 'Growth partner for trades and home services',
-    metaTitle: 'Websites and marketing for trades and home services | Apex Digital SA',
+    h1: 'Websites and digital marketing for trades and home services',
+    metaTitle: 'Websites & Marketing for Trades SA | Apex Digital SA',
     metaDescription:
       'More calls for plumbers, electricians, gas installers, solar, pest control and other trades: Google Maps, quick quotes and instant replies, from Apex Digital SA in Durban.',
     lede:
@@ -237,8 +237,8 @@ export const industryContent = {
   },
   property: {
     wireframe: 'browser',
-    h1: 'Growth partner for property and real estate businesses',
-    metaTitle: 'Websites and marketing for estate agents and property | Apex Digital SA',
+    h1: 'Websites and digital marketing for property and real estate businesses',
+    metaTitle: 'Real Estate Websites & Marketing SA | Apex Digital SA',
     metaDescription:
       'Own-brand websites, fast lead replies and listing content for South African estate agents, brokers and property businesses, from Apex Digital SA in Durban.',
     lede:
@@ -265,8 +265,8 @@ export const industryContent = {
   },
   'beauty-and-wellness': {
     wireframe: 'star',
-    h1: 'Growth partner for beauty, wellness and salon businesses',
-    metaTitle: 'Websites and marketing for salons, spas and wellness | Apex Digital SA',
+    h1: 'Websites and digital marketing for beauty, wellness and salon businesses',
+    metaTitle: 'Salon, Spa & Wellness Websites SA | Apex Digital SA',
     metaDescription:
       'Online booking, Instagram that leads to appointments and steady reviews for South African salons, spas, therapists and wellness practitioners, from Apex Digital SA.',
     lede:
@@ -293,8 +293,8 @@ export const industryContent = {
   },
   'solo-businesses': {
     wireframe: 'peak',
-    h1: 'Growth partner for solo operators and freelancers',
-    metaTitle: 'Websites and marketing for solo businesses and freelancers | Apex Digital SA',
+    h1: 'Websites and digital marketing for solo operators and freelancers',
+    metaTitle: 'Websites & Marketing for Solo Businesses | Apex Digital',
     metaDescription:
       'A website, Google profile and automatic replies that win clients while you work: Apex Digital SA helps South African consultants, coaches, freelancers and one-person businesses.',
     lede:
@@ -326,8 +326,8 @@ export const industryContent = {
   },
   'small-businesses': {
     wireframe: 'hub',
-    h1: 'Growth partner for small local businesses',
-    metaTitle: 'Websites and marketing for small businesses in Durban | Apex Digital SA',
+    h1: 'Websites and digital marketing for small local businesses',
+    metaTitle: 'Small Business Websites & Marketing SA | Apex Digital',
     metaDescription:
       'One team for the website, Google Maps, reviews, social media and instant replies: Apex Digital SA helps small South African businesses with a handful of staff win more local customers.',
     lede:
@@ -359,8 +359,8 @@ export const industryContent = {
   },
   'growing-businesses': {
     wireframe: 'globe',
-    h1: 'Growth partner for growing and multi-branch businesses',
-    metaTitle: 'Marketing for growing and multi-branch businesses | Apex Digital SA',
+    h1: 'Websites and digital marketing for growing and multi-branch businesses',
+    metaTitle: 'Multi-Branch Marketing & Websites SA | Apex Digital SA',
     metaDescription:
       'Location pages, one brand across branches, enquiry routing, ads and reporting for South African businesses with several branches or regions, from Apex Digital SA.',
     lede:

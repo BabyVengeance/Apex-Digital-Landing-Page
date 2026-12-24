@@ -5,7 +5,7 @@ description: Google ranks local businesses on relevance, distance and prominence
 answer: Google picks the three businesses in the Map Pack on relevance, distance and prominence. You cannot change where a searcher stands, but you can make your Google Business Profile complete and accurate, choose the right categories, earn steady reviews, and back it up with a website that says clearly what you do and where.
 published: '2026-12-07'
 wireframe: pin
-related: [why-google-business-profiles-get-suspended, why-your-business-details-must-match-everywhere, how-to-get-more-google-reviews]
+related: [how-to-get-recommended-by-chatgpt-and-ai-overviews, why-google-business-profiles-get-suspended, why-your-business-details-must-match-everywhere, how-to-get-more-google-reviews]
 sources:
   - name: Google Business Profile Help, tips to improve your local ranking on Google
     url: https://support.google.com/business/answer/7091

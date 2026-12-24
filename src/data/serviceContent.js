@@ -1,11 +1,11 @@
 // Service page copy. Answer-first intros (40-80 words), concrete deliverables, no prices, no invented results.
 export const serviceContent = {
   'website-design': {
-    h1: 'Website design and development in Durban',
-    metaTitle: 'Website Design Durban | Websites that bring enquiries | Apex Digital SA',
-    metaDescription: 'Apex Digital SA designs and builds fast, mobile-first websites for South African businesses, hosted and looked after by us, built so visitors get in touch. Free website demo with every audit.',
+    h1: 'Website design and development for South African businesses',
+    metaTitle: 'Website Design & Development Durban & SA | Apex Digital',
+    metaDescription: 'Fast, mobile-first website design and development for businesses in Durban, across South Africa and abroad. Free website demo with every Growth Audit.',
     serviceType: 'Website design and development',
-    lede: 'Apex Digital SA designs and builds websites for South African businesses that need more enquiries, not just a nicer look. Every site is written around what your customers ask, loads fast on mobile data, makes it obvious how to get in touch, and is hosted and looked after by us. We build you a free demo first, so you see it before you commit.',
+    lede: 'Apex Digital SA designs and builds fast websites for businesses in Durban, across South Africa and internationally that need more enquiries, not just a nicer look. Every site is written around what your customers ask, loads fast on mobile data, makes it obvious how to get in touch, and is hosted and looked after by us. We build you a free demo first, so you see it before you commit.',
     includes: [
       ['Pages written for your customers', 'We write the words with you, around the questions people ask before they buy: what you do, where, for whom, how long it takes and how to start.'],
       ['Built for phones first', 'Most of your visitors are on a phone, often on mobile data. Pages are light, quick and easy to tap through.'],
@@ -32,10 +32,10 @@ export const serviceContent = {
 
   seo: {
     h1: 'SEO, local search and AI search for South African businesses',
-    metaTitle: 'SEO Durban | Local SEO, Google Maps and AI search | Apex Digital SA',
-    metaDescription: 'Apex Digital SA helps Durban and South African businesses show up on Google search, Google Maps and AI answers like ChatGPT, with local SEO, service pages and a complete Google Business Profile.',
+    metaTitle: 'SEO Agency Durban & SA | Local & AI Search | Apex Digital',
+    metaDescription: 'SEO agency in Durban helping South African and international businesses rank on Google Search, Google Maps and AI answers like ChatGPT and AI Overviews.',
     serviceType: 'Search engine optimisation',
-    lede: 'Apex Digital SA helps businesses in Durban and across South Africa show up when people search for what they sell: in Google results, on Google Maps and in answers from AI tools like ChatGPT and Google AI Overviews. We fix the technical basics, build a clear page for each service and area, and keep your Google Business Profile complete and active.',
+    lede: 'Apex Digital SA helps businesses in Durban, across South Africa and internationally show up when people search for what they sell: in Google results, on Google Maps and in answers from AI tools like ChatGPT and Google AI Overviews. We fix the technical basics, build a clear page for each service and area, and keep your Google Business Profile complete and active.',
     includes: [
       ['A search check of your business', 'Which searches matter for you, where you appear today, and which competitors take the clicks you should be getting.'],
       ['Google Business Profile set up properly', 'The right categories, services, areas, hours, photos and regular updates, so you can appear on the map for nearby searches.'],
@@ -63,9 +63,9 @@ export const serviceContent = {
   },
 
   'social-media-marketing': {
-    h1: 'Social media marketing that keeps your business visible',
-    metaTitle: 'Social Media Marketing Durban | Content planned and posted for you | Apex Digital SA',
-    metaDescription: 'Apex Digital SA plans, creates and posts social media content for South African businesses on Instagram, Facebook, TikTok and LinkedIn, so your profiles look active and send people to you.',
+    h1: 'Social media marketing for South African businesses',
+    metaTitle: 'Social Media Marketing Durban & SA | Apex Digital SA',
+    metaDescription: 'Social media marketing for businesses in Durban, South Africa and abroad: content planned, created and posted on Instagram, Facebook, TikTok and LinkedIn.',
     serviceType: 'Social media marketing',
     lede: 'Apex Digital SA plans, creates and posts social media content for South African businesses, so your Instagram, Facebook, TikTok and LinkedIn look active and lead people to get in touch. We work from what your customers ask and what your business actually does, and every post points somewhere useful: your website, WhatsApp or a booking.',
     includes: [
@@ -93,8 +93,8 @@ export const serviceContent = {
 
   'ai-automation': {
     h1: 'AI automation and chatbots that answer every enquiry',
-    metaTitle: 'AI Automation and Chatbots South Africa | WhatsApp and website | Apex Digital SA',
-    metaDescription: 'Apex Digital SA sets up AI chat assistants and automations for South African businesses, so enquiries on your website, WhatsApp and social channels get an instant reply, a booking or a follow-up.',
+    metaTitle: 'AI Automation & WhatsApp Chatbots SA | Apex Digital',
+    metaDescription: 'AI chat assistants and WhatsApp automations for South African and international businesses: instant replies, lead qualification, bookings and follow-ups.',
     serviceType: 'Business process automation and AI chatbots',
     lede: 'Apex Digital SA sets up AI chat assistants and automations that answer enquiries the moment they arrive, collect the details you need, book appointments and follow up, including at 9pm and on weekends. They work on your website, WhatsApp and social channels, hand over to you when a person is needed, and are set up to respect POPIA.',
     includes: [
@@ -122,8 +122,8 @@ export const serviceContent = {
 
   'reviews-and-reputation': {
     h1: 'Google reviews and reputation management',
-    metaTitle: 'Get More Google Reviews | Reputation management South Africa | Apex Digital SA',
-    metaDescription: 'Apex Digital SA helps South African businesses get a steady flow of honest Google reviews and reply to every one, within Google’s rules, so new customers can see you are trusted.',
+    metaTitle: 'Google Reviews & Reputation Management | Apex Digital SA',
+    metaDescription: 'Reputation management for South African businesses: earn steady, honest Google reviews and reply to every one within Google rules. By Apex Digital SA.',
     serviceType: 'Online reputation management',
     lede: 'Apex Digital SA helps businesses get a steady flow of honest Google reviews and reply to every one, so new customers can see you are trusted. We set up a simple way to ask every happy customer at the right moment, with a direct link, and we stay within Google’s rules: every customer is asked, and nobody is filtered out or paid for a review.',
     includes: [
@@ -132,6 +132,8 @@ export const serviceContent = {
       ['Help with difficult reviews', 'A calm plan for unfair or negative reviews: what to reply, what to fix, and when a review can be reported to Google.'],
       ['Reviews used on your website', 'Real reviews shown on your site and social media, with the customer’s permission.'],
       ['Monthly tracking', 'How many reviews came in, your average rating and what customers keep mentioning.'],
+      ['Direct links and QR codes', 'Short review links for WhatsApp, email signatures, invoices and printed QR cards at reception or on job sheets, so leaving a review takes under thirty seconds.'],
+      ['Profile and rating hygiene', 'Checking that your Google Business Profile, Facebook page and industry directories display consistent details, so reviews reinforce trust everywhere a buyer looks.'],
     ],
     signs: [
       'Your newest Google review is months old.',
@@ -143,14 +145,16 @@ export const serviceContent = {
       { q: 'Can you remove bad reviews?', a: 'Only Google can remove a review, and only when it breaks Google’s policies, such as spam or abuse. We help you report those, reply well to the rest, and fix the cause where there is one.' },
       { q: 'Can we only ask happy customers?', a: 'No. Google does not allow filtering customers before asking for reviews. We ask everyone, which is also what makes your rating believable.' },
       { q: 'Can we offer a discount for reviews?', a: 'No. Google prohibits incentives for reviews. A well-timed, simple request works better and keeps your profile safe.' },
+      { q: 'Do Google reviews help with SEO and AI search?', a: 'Yes. Recent, detailed Google reviews strengthen your prominence in the Google Map Pack and give AI search tools like ChatGPT and Google AI Overviews real third-party proof of what your business does well.' },
+      { q: 'How soon will we start seeing new reviews?', a: 'Most businesses see their first new reviews within the first week of sending direct links after completed jobs or visits. Consistency over months matters more than a sudden spike.' },
     ],
     projects: ['New You Medical', 'Dr Susan Johnson'],
   },
 
   'brand-identity': {
-    h1: 'Brand identity design for growing businesses',
-    metaTitle: 'Brand Identity and Logo Design Durban | Apex Digital SA',
-    metaDescription: 'Apex Digital SA designs brand identities for South African businesses: logo, colours, type and simple guidelines, used consistently across your website, social media, signage and documents.',
+    h1: 'Brand identity and logo design for growing businesses',
+    metaTitle: 'Brand Identity & Logo Design Durban & SA | Apex Digital',
+    metaDescription: 'Brand identity and logo design for Durban, South African and international businesses: logos, colours, typography and practical guidelines built to last.',
     serviceType: 'Brand identity design',
     lede: 'Apex Digital SA designs brand identities for businesses that want to look as reliable as they are: a logo, colours, type and simple rules for using them, applied the same way on your website, social media, vehicles, signage and documents. We start from your customers and your market, so the result fits your business rather than a trend.',
     includes: [
@@ -174,9 +178,9 @@ export const serviceContent = {
     projects: ['Ayesha M Jewellery', 'Colour Correct'],
   },
   'google-ads': {
-    h1: 'Google Ads and paid social in Durban',
-    metaTitle: 'Google Ads Agency Durban | Paid search and social ads | Apex Digital SA',
-    metaDescription: 'Google Ads, Meta, TikTok and LinkedIn campaigns for South African businesses, run by Apex Digital SA in Durban and quoted separately from your ad budget. Every ad leads to a page built to convert.',
+    h1: 'Google Ads and paid social for Durban and South Africa',
+    metaTitle: 'Google Ads Agency Durban & South Africa | Apex Digital',
+    metaDescription: 'Google Ads, Meta, TikTok and LinkedIn ad campaigns run by Apex Digital SA for Durban, South African and international brands, built to drive enquiries.',
     serviceType: 'Pay-per-click advertising management',
     lede: 'Apex Digital SA runs Google Ads and paid social campaigns for South African businesses that need enquiries this month, not only next year. We plan the campaigns around the jobs you want more of, build them, and manage them every week. Every ad sends people to a page that answers what they searched for, so the budget buys enquiries rather than clicks.',
     includes: [
@@ -205,9 +209,9 @@ export const serviceContent = {
     projects: [],
   },
   'content-creation': {
-    h1: 'Content creation for South African businesses',
-    metaTitle: 'Content Creation Durban | Reels, graphics and captions | Apex Digital SA',
-    metaDescription: 'Reels, carousels, branded graphics and captions for South African businesses, planned and made by Apex Digital SA in Durban for Instagram, Facebook, TikTok and LinkedIn. Quoted per project.',
+    h1: 'Content creation for South African and global brands',
+    metaTitle: 'Content Creation Durban & South Africa | Apex Digital',
+    metaDescription: 'Reels, carousels, branded graphics and captions planned and produced by Apex Digital SA for Durban, South African and international businesses.',
     serviceType: 'Social media content creation',
     lede: 'Apex Digital SA plans and makes the reels, carousels, graphics and captions your business needs to stay visible. We start from the questions your customers ask, turn each idea into versions for every platform you use, and keep everything in your brand. You approve the plan and the drafts; we do the making. It is quoted per project, because what you need depends on how often and where you post.',
     includes: [
